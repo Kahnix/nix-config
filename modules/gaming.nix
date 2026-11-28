@@ -84,11 +84,9 @@
       };
 
       environment.systemPackages = with pkgs; [
-        bolt-launcher-alsa
+        bolt-launcher
         dzgui
-        (import ../pkgs/java-alsa-default.nix {
-          inherit makeWrapper symlinkJoin;
-        } jagex-launcher "jagex-launcher" "RuneLite")
+        jagex-launcher
         # STALKER GAMMA: installs/updates Anomaly + the GAMMA modpack natively
         # (/mnt/storage/Games/STALKER); MO2 then runs as a non-Steam Proton game.
         gamma-launcher

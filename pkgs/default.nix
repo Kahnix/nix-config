@@ -2,9 +2,6 @@
 # Exposed as `overlays.default` (applied on every host) and as
 # `packages.x86_64-linux`, so each one builds on its own: `nix build .#wo-mic`.
 { pkgs }:
-let
-  javaAlsaDefault = import ./java-alsa-default.nix { inherit (pkgs) makeWrapper symlinkJoin; };
-in
 {
   # Bloodborne Seamless Co-op (github.com/Classmg22/BBSC) on Linux: the shadPS4
   # fork without its built-in BBSC, the bbsc mod ported to a Linux .so, and the
@@ -12,7 +9,6 @@ in
   bbsc-emulator = pkgs.callPackage ./bbsc/emulator.nix { };
   bbsc-launcher = pkgs.callPackage ./bbsc/launcher.nix { };
   bbsc-mod = pkgs.callPackage ./bbsc/mod.nix { };
-  bolt-launcher-alsa = javaAlsaDefault pkgs.bolt-launcher "bolt-launcher" "java";
   dzgui = pkgs.callPackage ./dzgui/package.nix { };
   gamma-direct = pkgs.callPackage ./gamma-direct/package.nix { };
   hypr-screenshot = pkgs.callPackage ./hypr-screenshot/package.nix { };

@@ -158,6 +158,7 @@ in
         wf-recorder
         discord
         firefox-bin
+        ladybird
       ];
 
       # Stylix does not cover icon themes in this revision, so set it by hand: GTK3
