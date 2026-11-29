@@ -40,6 +40,7 @@
           go
           rustup
           python3
+          flutter
           nixd
           lua-language-server
           redis

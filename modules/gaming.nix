@@ -10,7 +10,6 @@
     "proton-ge-bin"
     "steam"
     "steam-original"
-    "ut1999"
     "steam-run"
     "steam-unwrapped"
     # gamma-launcher extracts GAMMA's .rar mod archives with it.
@@ -96,7 +95,6 @@
         mangohud
         protonup-qt
         wineWow64Packages.staging
-        ut1999
         winetricks
       ];
     };

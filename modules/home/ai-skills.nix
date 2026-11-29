@@ -54,6 +54,7 @@ in
           "imagegen-frontend-web"
           "industrial-brutalist-ui"
           "minimalist-ui"
+          "polya-coach"
           "redesign-existing-projects"
           "rex"
           "sandbox-sdk"
