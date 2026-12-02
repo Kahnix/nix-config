@@ -1,12 +1,12 @@
 {
   unfreePackages = [ "vscode" ];
 
-  # Vanilla VS Code beside Helix (hx stays EDITOR). Skipped on WSL, which has no desktop.
+  # Vanilla VS Code beside Helix (hx stays EDITOR). Skipped on WSL and Nix-on-Droid, which have no desktop.
   flake.modules.homeManager.dev =
     {
       config,
       lib,
-      osConfig,
+      osConfig ? { },
       pkgs,
       ...
     }:
@@ -21,7 +21,7 @@
           "${flake}.nixosConfigurations.nixos";
     in
     {
-      programs.vscode = lib.mkIf (!(osConfig.wsl.enable or false)) {
+      programs.vscode = lib.mkIf (!(osConfig.wsl.enable or false) && !(osConfig ? android-integration)) {
         enable = true;
 
         # Chromium/Electron only auto-detects gnome-keyring under GNOME/XFCE;

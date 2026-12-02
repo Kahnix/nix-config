@@ -7,6 +7,7 @@ Personal NixOS, WSL, macOS, Home Manager, devenv, and direnv configuration.
 - `nixos`: Desktop NixOS for user `kacper` on `x86_64-linux`.
 - `wsl`: NixOS-WSL for user `kacper` on `x86_64-linux`.
 - `macbook-pro-m4`: nix-darwin for user `kacperdaniel` on `aarch64-darwin`.
+- `magic-v2`: Nix-on-Droid (`nix-on-droid`) for the Porsche Design Honor Magic V2 on `aarch64-linux`.
 
 ## Layout
 
@@ -68,9 +69,10 @@ add`.
 diff before switching. Each host has a `rebuild` fish alias for its own config:
 
 ```sh
-nh os switch -H nixos              # desktop
-nh os switch -H wsl                # WSL
-nh darwin switch -H macbook-pro-m4 # macOS
+nh os switch -H nixos                              # desktop
+nh os switch -H wsl                                # WSL
+nh darwin switch -H macbook-pro-m4                 # macOS
+nix-on-droid switch --flake ~/nix-config#magic-v2  # Honor Magic V2
 ```
 
 Bootstrap nix-darwin on macOS:
@@ -79,6 +81,18 @@ Bootstrap nix-darwin on macOS:
 nix --extra-experimental-features "nix-command flakes" flake update darwin
 sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/nix-config#macbook-pro-m4
 ```
+
+Bootstrap Nix-on-Droid on Android (Magic V2):
+
+1. Install **Nix-on-Droid** from F-Droid (enable flakes during initial bootstrap if prompted).
+2. In MagicOS, disable child process restrictions (Developer options -> *Disable child process restrictions*, or via ADB: `adb shell settings put global settings_enable_monitor_phantom_processes false`), set Nix-on-Droid's Battery / App launch to manual (*Auto-launch*, *Secondary launch*, *Run in background* enabled; Battery *Unrestricted*), and lock it in Recents.
+3. Add a GitHub SSH key on the device (needed for the private `berkeley-mono-nerd` input), clone this repo to `~/nix-config`, and switch:
+   ```sh
+   nix-on-droid switch --flake ~/nix-config#magic-v2
+   termux-reload-settings
+   termux-setup-storage
+   ```
+4. For inbound SSH over Tailscale/LAN on port `8022`, add your public keys to `~/.ssh/authorized_keys` (`chmod 600`) and run `sshd-start`.
 
 Every host collects garbage weekly (generations older than 14 days) and
 deduplicates the store.

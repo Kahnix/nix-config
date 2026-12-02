@@ -9,6 +9,14 @@ let
     ai-usage
   ];
 
+  # Nix-on-Droid skips ai-usage so updating does not compile its Rust crate
+  # inside proot.
+  droidHomeModules = with config.flake.modules.homeManager; [
+    base
+    dev
+    shell
+  ];
+
   homeManagerSettings = user: {
     useGlobalPkgs = true;
     useUserPackages = true;
@@ -70,5 +78,35 @@ in
       environment.shells = [ pkgs.fish ];
 
       home-manager = homeManagerSettings user;
+    };
+
+  flake.modules.nixOnDroid.user =
+    { config, pkgs, ... }:
+    {
+      # Keep bash as login shell so /etc/profile (nix-on-droid-session-init.sh)
+      # runs on SSH logins and non-interactive commands stay POSIX.
+      user.shell = "${pkgs.bashInteractive}/bin/bash";
+
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        backupFileExtension = "before-home-manager";
+        extraSpecialArgs = {
+          osConfig = config;
+        };
+        config = {
+          imports = droidHomeModules;
+
+          programs.bash = {
+            enable = true;
+            initExtra = ''
+              if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm 2>/dev/null) != "fish" && -z ''${BASH_EXECUTION_STRING:-} ]]; then
+                shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
+                exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
+              fi
+            '';
+          };
+        };
+      };
     };
 }
