@@ -127,9 +127,11 @@
               ui_font_size = 14.666666666666666;
               buffer_font_size = 12.0;
               ui_font_family = "Inter";
-              buffer_font_family = "BerkeleyMono Nerd Font";
+              buffer_font_family = lib.mkForce "OpenMono";
               buffer_line_height = "standard";
-              buffer_font_features = { };
+              buffer_font_features = {
+                calt = true;
+              };
 
               prettier.allowed = false;
               languages = {
@@ -148,7 +150,10 @@
 
               # Stylix sets userSettings.theme ("Base16 Gruvbox Paper") and writes
               # themes/stylix.json at normal priority.
-              terminal.shell = "system";
+              terminal = {
+                shell = "system";
+                font_family = "OpenMono Nerd";
+              };
               telemetry = {
                 diagnostics = false;
                 metrics = false;

@@ -30,7 +30,6 @@
           fd
           jq
           bat
-          eza
           unzip
           tree
           nodejs
@@ -354,9 +353,12 @@
       # Stylix supplies gui.theme; lazygit reads this same config.
       config.programs.lazygit = {
         enable = true;
-        settings.git.diffRenderers = [
-          { command = "delta --{{colorScheme}} --paging=never "; }
-        ];
+        settings = {
+          gui.nerdFontsVersion = "3";
+          git.diffRenderers = [
+            { command = "delta --{{colorScheme}} --paging=never "; }
+          ];
+        };
       };
 
       # Rex (the macOS terminal multiplexer app) keeps its palette in its own

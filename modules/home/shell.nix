@@ -27,10 +27,19 @@
         };
       };
 
+      programs.eza = {
+        enable = true;
+        enableFishIntegration = true;
+        enableBashIntegration = false;
+        enableZshIntegration = false;
+        icons = "auto";
+      };
+
       programs.starship = {
         enable = true;
         enableFishIntegration = true;
         enableZshIntegration = false;
+        presets = [ "nerd-font-symbols" ];
 
         settings = {
           command_timeout = 3000;
@@ -62,7 +71,7 @@
         };
 
         changeDirWidget = {
-          options = [ "--preview 'eza --tree --level=2 --color=always {}'" ];
+          options = [ "--preview 'eza --tree --level=2 --color=always --icons=always {}'" ];
           command = "fd --type d --hidden --follow --exclude .git";
         };
       };

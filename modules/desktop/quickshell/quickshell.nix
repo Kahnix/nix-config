@@ -71,13 +71,12 @@ in
       c = colors.withHashtag;
       fonts = config.stylix.fonts;
       wallpaper = wallpaperFor pkgs colors;
-      nixIcon =
-        pkgs.runCommand "nix-accent.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
-          magick -background none -density 400 \
-            ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg \
-            -trim +repage -resize 54x54 -gravity center -extent 64x64 \
-            -fill '#${colors.base0D}' -colorize 100 $out
-        '';
+      nixIcon = pkgs.runCommand "nix-accent.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+        magick -background none -density 400 \
+          ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg \
+          -trim +repage -resize 54x54 -gravity center -extent 64x64 \
+          -fill '#${colors.base0D}' -colorize 100 $out
+      '';
 
       # Raw bar heights for the media visualizer: 10 bars, 0..100, one frame
       # per line. Only runs while something is playing.

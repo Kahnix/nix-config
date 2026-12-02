@@ -39,13 +39,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Nerd Font patched Berkeley Mono. Private: Berkeley Mono is a paid, per-person font.
-    # Fetched over SSH, so evaluating needs a GitHub key with access to the repo.
-    berkeley-mono-nerd = {
-      url = "git+ssh://git@github.com/Kahnix/berkeley-mono-nerd";
-      flake = false;
-    };
-
     # Official Jagex Launcher (Linux beta); own package, Kahnix/jagex-launcher-nix.
     jagex-launcher = {
       url = "github:Kahnix/jagex-launcher-nix";
