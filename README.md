@@ -86,7 +86,7 @@ Bootstrap Nix-on-Droid on Android (Magic V2):
 
 1. Install **Nix-on-Droid** from F-Droid (enable flakes during initial bootstrap if prompted).
 2. In MagicOS, disable child process restrictions (Developer options -> *Disable child process restrictions*, or via ADB: `adb shell settings put global settings_enable_monitor_phantom_processes false`), set Nix-on-Droid's Battery / App launch to manual (*Auto-launch*, *Secondary launch*, *Run in background* enabled; Battery *Unrestricted*), and lock it in Recents.
-3. Clone this repo to `~/nix-config` and switch:
+3. Add a GitHub SSH key on the device (needed for the private `berkeley-mono-nerd` input), clone this repo to `~/nix-config`, and switch:
    ```sh
    nix-on-droid switch --flake ~/nix-config#magic-v2
    termux-reload-settings

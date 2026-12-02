@@ -51,16 +51,15 @@
           # Stylix's vscode target is disabled above so workbench.colorTheme stays
           # user-managed; keep the system fonts pinned here.
           userSettings = {
-            "editor.fontFamily" = "OpenMono";
-            "editor.fontLigatures" = true;
+            "editor.fontFamily" = "BerkeleyMono Nerd Font Mono";
             "editor.fontSize" = 12;
-            "terminal.integrated.fontFamily" = "OpenMono Nerd";
+            "terminal.integrated.fontFamily" = "BerkeleyMono Nerd Font Mono";
             "terminal.integrated.fontSize" = 12;
-            "chat.editor.fontFamily" = "OpenMono";
-            "debug.console.fontFamily" = "OpenMono Nerd";
-            "editor.inlayHints.fontFamily" = "OpenMono";
-            "editor.inlineSuggest.fontFamily" = "OpenMono";
-            "scm.inputFontFamily" = "OpenMono";
+            "chat.editor.fontFamily" = "BerkeleyMono Nerd Font Mono";
+            "debug.console.fontFamily" = "BerkeleyMono Nerd Font Mono";
+            "editor.inlayHints.fontFamily" = "BerkeleyMono Nerd Font Mono";
+            "editor.inlineSuggest.fontFamily" = "BerkeleyMono Nerd Font Mono";
+            "scm.inputFontFamily" = "BerkeleyMono Nerd Font Mono";
             "chat.fontFamily" = "Inter";
             "markdown.preview.fontFamily" = "Inter";
 

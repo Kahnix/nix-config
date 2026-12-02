@@ -1,40 +1,5 @@
 { inputs, ... }:
 let
-  version = "1.001";
-
-  fetchOpenMonoNerd =
-    pkgs:
-    pkgs.fetchurl {
-      url = "https://github.com/anomalyco/openmono/releases/download/v${version}/OpenMonoNerd-${version}.zip";
-      hash = "sha256-HOQfwJ7BgCROzBwV0B2it1X+SRKMR5ZLiiPnYx3A5mc=";
-    };
-
-  fetchOpenMono =
-    pkgs:
-    pkgs.fetchurl {
-      url = "https://github.com/anomalyco/openmono/releases/download/v${version}/OpenMono-${version}.zip";
-      hash = "sha256-lDK1CMseeoOSYmFuaWfFjNr88Y0e9tukbRGsNpVjdHc=";
-    };
-
-  # OpenMono Nerd (4 styles, 1-cell Nerd Fonts v3.5.1 icons). Used on its own by Nix-on-Droid.
-  openmonoNerdPackage =
-    pkgs:
-    pkgs.runCommandLocal "openmono-nerd-${version}" { nativeBuildInputs = [ pkgs.unzip ]; } ''
-      unzip -q ${fetchOpenMonoNerd pkgs} 'OpenMonoNerd-${version}/ttf/*.ttf'
-      install -Dm444 -t $out/share/fonts/truetype OpenMonoNerd-${version}/ttf/*.ttf
-    '';
-
-  # Installs both OpenMono (90 styles, for editors) and OpenMono Nerd (4 styles, for terminals).
-  openmonoPackage =
-    pkgs:
-    pkgs.runCommandLocal "openmono-${version}" { nativeBuildInputs = [ pkgs.unzip ]; } ''
-      unzip -q ${fetchOpenMono pkgs} 'OpenMono-${version}/ttf/*.ttf'
-      unzip -q ${fetchOpenMonoNerd pkgs} 'OpenMonoNerd-${version}/ttf/*.ttf'
-      install -Dm444 -t $out/share/fonts/truetype \
-        OpenMono-${version}/ttf/*.ttf \
-        OpenMonoNerd-${version}/ttf/*.ttf
-    '';
-
   # Gruvbox Paper everywhere Stylix reaches; Stylix also themes the Home
   # Manager side through its Home Manager integration.
   stylix =
@@ -55,11 +20,14 @@ let
             package = pkgs.inter;
             name = "Inter";
           };
-          # OpenMono (90 styles, for editors) and OpenMono Nerd (4 styles, 1-cell
-          # Nerd Fonts v3.5.1 icons, for terminals and status bars).
+          # Berkeley Mono with 1-cell Nerd Font icons, from the private
+          # berkeley-mono-nerd input. Installs both families; "BerkeleyMono Nerd Font Mono"
+          # constrains icons to one cell (1x1).
           monospace = {
-            package = openmonoPackage pkgs;
-            name = "OpenMono Nerd";
+            package = pkgs.runCommandLocal "berkeley-mono-nerd" { } ''
+              install -Dm444 -t $out/share/fonts/truetype ${inputs.berkeley-mono-nerd}/fonts/*.ttf
+            '';
+            name = "BerkeleyMono Nerd Font Mono";
           };
           emoji = {
             # Noto 3D emoji (googlefonts/noto-emoji 3D/fonts), pinned to a commit.
@@ -78,7 +46,7 @@ let
             applications = 11;
             desktop = 11;
             popups = 11;
-            terminal = 9;
+            terminal = 12;
           };
         };
 
@@ -122,7 +90,7 @@ in
   };
 
   flake.modules.nixOnDroid.theme =
-    { lib, pkgs, ... }:
+    { lib, ... }:
     let
       palette = builtins.listToAttrs (
         lib.filter (x: x != null) (
@@ -162,7 +130,7 @@ in
     in
     {
       terminal = {
-        font = "${openmonoNerdPackage pkgs}/share/fonts/truetype/OpenMonoNerd-Regular.ttf";
+        font = "${inputs.berkeley-mono-nerd}/fonts/BerkeleyMonoNerdFontMono-Regular.ttf";
         colors = {
           background = palette.base00;
           foreground = palette.base05;

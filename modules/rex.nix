@@ -35,7 +35,7 @@ in
 
   flake.modules.darwin.rex = {
     system.defaults.CustomUserPreferences."com.superlogical.rex"."Workspace.terminalFontName" =
-      "OpenMono Nerd";
+      "BerkeleyMono Nerd Font Mono";
     home-manager.sharedModules = [ homeModules.rex ];
   };
 

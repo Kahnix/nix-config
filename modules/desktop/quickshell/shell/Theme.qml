@@ -46,7 +46,7 @@ Singleton {
     return good;
   }
 
-  // Nerd Font Material Design glyphs (OpenMono Nerd carries them).
+  // Nerd Font Material Design glyphs (BerkeleyMono Nerd Font Mono carries them).
   function g(cp) { return String.fromCodePoint(cp); }
   readonly property string iNix: ""
   readonly property string iVolHigh: g(0xF057E)
