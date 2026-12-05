@@ -116,6 +116,12 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Neovim nightly (currently 0.13-dev). Kept on its own nixpkgs pin: the
+    # overlay's tree-sitter vendor hashes are built against it.
+    neovim-nightly = {
+      url = "github:nix-community/neovim-nightly-overlay";
+    };
   };
 
   # Dendritic layout: every .nix file under ./modules is a flake-parts module.

@@ -40,7 +40,9 @@
           lua-language-server
           sqlite
           tailwindcss-language-server
-          neovim # config is ~/.config/nvim (own repo), not managed here
+          # Nightly follows Neovim master (currently 0.13-dev); config lives in
+          # ~/.config/nvim (own repo), not managed here.
+          inputs.neovim-nightly.packages.${system}.default
           typescript
           typescript-language-server
           vscode-langservers-extracted
@@ -59,6 +61,7 @@
           herdr-core
           claude-code
           opencode
+          opencode-desktop
           antigravity-cli
         ])
         ++ lib.optionals (!isNixOnDroid) (
