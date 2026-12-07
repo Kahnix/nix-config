@@ -83,6 +83,12 @@ in
           "video"
           "ydotool"
         ];
+
+        # Herdr's ssh clears SSH_AUTH_SOCK, so it can't use the Mac's agent
+        # key; this passphrase-less key is how herdr connects without a login.
+        openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPTNdCC+9xelhyD1S1rMtKn7vfy1IUEMjR9oM7cOs7Gp herdr@kacpers-macbook-pro"
+        ];
       };
 
       # The only way to inject input on Wayland: a uinput device from a daemon.

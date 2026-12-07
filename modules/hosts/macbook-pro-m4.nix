@@ -48,6 +48,24 @@ in
       system.defaults.spaces.spans-displays = false;
       system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 3;
 
+      # Stay awake with the lid closed while plugged in, so the desktop can
+      # reach it over Tailscale. disablesleep is one system-wide flag (the
+      # -c/-b flags don't scope it), so turn it off on battery: a closed Mac
+      # in a bag must not keep running.
+      launchd.daemons.lid-sleep = {
+        script = ''
+          if /usr/bin/pmset -g batt | /usr/bin/grep -q "AC Power"; then
+            /usr/bin/pmset -a disablesleep 1
+          else
+            /usr/bin/pmset -a disablesleep 0
+          fi
+        '';
+        serviceConfig = {
+          RunAtLoad = true;
+          StartInterval = 60;
+        };
+      };
+
       environment.systemPackages = [ pkgs.nano ];
 
       home-manager.users.${config.system.primaryUser} =
