@@ -59,19 +59,4 @@ in
 {
   flake.modules.nixos.nix = nixSettings;
   flake.modules.darwin.nix = nixSettings;
-  flake.modules.nixOnDroid.nix = {
-    nix = {
-      substituters = [
-        "https://nix-community.cachix.org"
-      ];
-      trustedPublicKeys = [
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      ];
-      extraOptions = ''
-        experimental-features = nix-command flakes
-        keep-going = true
-        max-jobs = 4
-      '';
-    };
-  };
 }

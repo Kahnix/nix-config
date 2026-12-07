@@ -12,13 +12,12 @@
     {
       config,
       lib,
-      osConfig ? { },
+      osConfig,
       pkgs,
       ...
     }:
     let
       system = pkgs.stdenv.hostPlatform.system;
-      isNixOnDroid = osConfig ? android-integration;
     in
     {
       config.home.packages =
@@ -33,17 +32,22 @@
           unzip
           tree
           nodejs
+          nil
           pnpm
+          bun
+          deno
           go
+          rustup
           python3
+          flutter
           nixd
           lua-language-server
+          redis
           sqlite
           tailwindcss-language-server
           # Nightly follows Neovim master (currently 0.13-dev); config lives in
-          # ~/.config/nvim (own repo), not managed here. Nix-on-Droid uses the
-          # cached nixpkgs build instead of compiling nightly inside proot.
-          (if isNixOnDroid then neovim else inputs.neovim-nightly.packages.${system}.default)
+          # ~/.config/nvim (own repo), not managed here.
+          inputs.neovim-nightly.packages.${system}.default
           typescript
           typescript-language-server
           vscode-langservers-extracted
@@ -53,58 +57,32 @@
           xh
           yq
           delta
+          devenv
           nixfmt
+          hydra-check
+          nix-index
+          nix-init
+          nix-inspect
+          nix-melt
+          optinix
           nix-output-monitor
+          nix-search-tv
+          nix-tree
+          leetcode-cli
           nvd
           herdr
+          # hc: herdr-app's terminal core. Needed on every machine the desktop
+          # app reaches (hc machine add), not only where the app runs.
+          herdr-core
           claude-code
           opencode
+          opencode-desktop
           antigravity-cli
         ])
-        ++ lib.optionals (!isNixOnDroid) (
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
           with pkgs;
           [
-            # hc: herdr-app's terminal core. Needed on every machine the desktop
-            # app reaches (hc machine add), not only where the app runs.
-            # Uncached on aarch64-linux; compiling Rust inside Android proot hits
-            # glibc allocator corruption.
-            herdr-core
-            opencode-desktop
-            nil
-            bun
-            deno
-            rustup
-            flutter
-            redis
-            devenv
-            hydra-check
-            nix-index
-            nix-init
-            nix-inspect
-            nix-melt
-            optinix
-            nix-search-tv
-            nix-tree
-            leetcode-cli
-          ]
-        )
-        ++ lib.optionals isNixOnDroid (
-          with pkgs;
-          [
-            # Native Rust toolchain works inside proot without nix-ld (unlike rustup).
-            rustc
-            cargo
-            rustfmt
-            clippy
-            rust-analyzer
-          ]
-        )
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-          pkgs.gcc
-        ]
-        ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux && !isNixOnDroid) (
-          with pkgs;
-          [
+            gcc
             # Linux FHS wrapper; macOS installs the burp-suite Homebrew cask.
             burpsuite
             wl-clipboard
@@ -132,30 +110,24 @@
 
         # hx only finds language servers on PATH, so they are installed beside
         # it rather than fetched by an editor plugin.
-        extraPackages =
-          (with pkgs; [
-            gopls
-            golangci-lint
-            golangci-lint-langserver
-            oxlint
-            oxfmt
-            # Not wired to any language: a repo that wants it sets
-            # `formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }`
-            # in its own .helix/languages.toml.
-            prettier
-            ruff
-            taplo
-            markdown-oxide # wikilinks/backlinks for the ~/Notes Obsidian vault
-            delve # dlv
-          ])
-          ++ lib.optionals (!isNixOnDroid) (
-            with pkgs;
-            [
-              clang-tools # clangd
-              qt6.qtdeclarative
-              lldb # lldb-dap
-            ]
-          );
+        extraPackages = with pkgs; [
+          clang-tools # clangd
+          qt6.qtdeclarative
+          gopls
+          golangci-lint
+          golangci-lint-langserver
+          oxlint
+          oxfmt
+          # Not wired to any language: a repo that wants it sets
+          # `formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }`
+          # in its own .helix/languages.toml.
+          prettier
+          ruff
+          taplo
+          markdown-oxide # wikilinks/backlinks for the ~/Notes Obsidian vault
+          lldb # lldb-dap
+          delve # dlv
+        ];
 
         settings = lib.mkMerge [
           {
@@ -214,31 +186,17 @@
                   system =
                     if pkgs.stdenv.hostPlatform.isDarwin then
                       "${flake}.darwinConfigurations.macbook-pro-m4"
-                    else if isNixOnDroid then
-                      "${flake}.nixOnDroidConfigurations.magic-v2"
                     else if osConfig.wsl.enable or false then
                       "${flake}.nixosConfigurations.wsl"
                     else
                       "${flake}.nixosConfigurations.nixos";
-                  systemOption =
-                    if pkgs.stdenv.hostPlatform.isDarwin then
-                      "nix-darwin"
-                    else if isNixOnDroid then
-                      "nix-on-droid"
-                    else
-                      "nixos";
-                  hmExpr =
-                    if isNixOnDroid then
-                      "${system}.options.home-manager.config.type.getSubOptions [ ]"
-                    else
-                      "${system}.options.home-manager.users.type.getSubOptions [ ]";
                 in
                 {
                   formatting.command = [ "nixfmt" ];
                   nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
                   options = {
-                    ${systemOption}.expr = "${system}.options";
-                    home-manager.expr = hmExpr;
+                    ${if pkgs.stdenv.hostPlatform.isDarwin then "nix-darwin" else "nixos"}.expr = "${system}.options";
+                    home-manager.expr = "${system}.options.home-manager.users.type.getSubOptions [ ]";
                   };
                 };
             };
@@ -334,27 +292,27 @@
       # left empty so it reads them from Chrome; LEETCODE_SESSION and
       # LEETCODE_CSRF env vars override that. $EDITOR (hx) overrides `editor`.
       # Read-only symlink: `leetcode edit -l <lang>` would try to rewrite it.
-      config.home.file.".leetcode/leetcode.toml" = lib.mkIf (!isNixOnDroid) {
-        source = (pkgs.formats.toml { }).generate "leetcode.toml" {
-          code = {
-            editor = "hx";
-            lang = "typescript";
-            comment_problem_desc = true;
-            comment_leading = "//";
-            test = true;
+      config.home.file.".leetcode/leetcode.toml".source =
+        (pkgs.formats.toml { }).generate "leetcode.toml"
+          {
+            code = {
+              editor = "hx";
+              lang = "typescript";
+              comment_problem_desc = true;
+              comment_leading = "//";
+              test = true;
+            };
+            cookies = {
+              csrf = "";
+              session = "";
+              site = "leetcode.com";
+            };
+            storage = {
+              root = "~/.leetcode";
+              code = "${config.home.homeDirectory}/Documents/learning/leetcode";
+              scripts = "scripts";
+            };
           };
-          cookies = {
-            csrf = "";
-            session = "";
-            site = "leetcode.com";
-          };
-          storage = {
-            root = "~/.leetcode";
-            code = "${config.home.homeDirectory}/Documents/learning/leetcode";
-            scripts = "scripts";
-          };
-        };
-      };
 
       # Stylix supplies gui.theme; lazygit reads this same config.
       config.programs.lazygit = {

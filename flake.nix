@@ -1,5 +1,5 @@
 {
-  description = "Kacper's NixOS, WSL, macOS, and Nix-on-Droid configs";
+  description = "Kacper's NixOS, WSL, and macOS configs";
 
   inputs = {
     # Shared package set for all hosts. nixos-unstable (not nixpkgs-unstable):
@@ -10,13 +10,6 @@
     # NixOS on WSL.
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Nix environment on Android (proot + Termux frontend).
-    nix-on-droid = {
-      url = "github:nix-community/nix-on-droid/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
 
     # CachyOS kernels. xddxdd's cache went offline after a server compromise
     # (xddxdd/nix-cachyos-kernel#110), so this tracks chaotic-cx's build of the

@@ -69,10 +69,10 @@ add`.
 diff before switching. Each host has a `rebuild` fish alias for its own config:
 
 ```sh
-nh os switch -H nixos                              # desktop
-nh os switch -H wsl                                # WSL
-nh darwin switch -H macbook-pro-m4                 # macOS
-nix-on-droid switch --flake ~/nix-config#magic-v2  # Honor Magic V2
+nh os switch -H nixos                                    # desktop
+nh os switch -H wsl                                      # WSL
+nh darwin switch -H macbook-pro-m4                       # macOS
+nix-on-droid switch --flake ~/nix-config/droid#magic-v2  # Honor Magic V2 (standalone sub-flake)
 ```
 
 Bootstrap nix-darwin on macOS:
@@ -82,13 +82,13 @@ nix --extra-experimental-features "nix-command flakes" flake update darwin
 sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/nix-config#macbook-pro-m4
 ```
 
-Bootstrap Nix-on-Droid on Android (Magic V2):
+Bootstrap Nix-on-Droid on Android (Magic V2 — lives in its own `droid/` sub-flake pinned to `nixos-25.11` + `proot 2024-05-04`):
 
 1. Install **Nix-on-Droid** from F-Droid (enable flakes during initial bootstrap if prompted).
 2. In MagicOS, disable child process restrictions (Developer options -> *Disable child process restrictions*, or via ADB: `adb shell settings put global settings_enable_monitor_phantom_processes false`), set Nix-on-Droid's Battery / App launch to manual (*Auto-launch*, *Secondary launch*, *Run in background* enabled; Battery *Unrestricted*), and lock it in Recents.
 3. Add a GitHub SSH key on the device (needed for the private `berkeley-mono-nerd` input), clone this repo to `~/nix-config`, and switch:
    ```sh
-   nix-on-droid switch --flake ~/nix-config#magic-v2
+   nix-on-droid switch --flake ~/nix-config/droid#magic-v2
    termux-reload-settings
    termux-setup-storage
    ```

@@ -4,15 +4,7 @@ let
 in
 {
   flake.modules.homeManager.rex =
-    {
-      lib,
-      osConfig ? { },
-      pkgs,
-      ...
-    }:
-    let
-      isNixOnDroid = osConfig ? android-integration;
-    in
+    { lib, pkgs, ... }:
     {
       imports = [ inputs.rex.homeManagerModules.default ];
 
@@ -23,13 +15,13 @@ in
       };
 
       # Personal Rex server as a systemd user service on Linux (no GUI yet;
-      # on macOS the Rex.app GUI runs its own server, and Android/proot has no systemd).
+      # on macOS the Rex.app GUI runs its own server).
       services.rex = {
-        enable = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && !isNixOnDroid) true;
+        enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
         # Serve the API over the tailnet as rex.<tailnet>.ts.net, so the Mac
         # can connect with `rex -S rex.<tailnet>.ts.net`. Only the Tailscale
         # account that enrolled the node may connect.
-        tailscale.enable = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && !isNixOnDroid) true;
+        tailscale.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
       };
     };
 
@@ -47,8 +39,4 @@ in
 
       home-manager.sharedModules = [ homeModules.rex ];
     };
-
-  flake.modules.nixOnDroid.rex = {
-    home-manager.sharedModules = [ homeModules.rex ];
-  };
 }
