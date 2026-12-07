@@ -18,6 +18,35 @@ let
       }) names
     );
 
+  herdr = pkgs.stdenvNoCC.mkDerivation {
+    pname = "herdr";
+    version = "0.9.5";
+    src = pkgs.fetchurl {
+      url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-aarch64";
+      hash = "sha256-F9dTby2lCFlSNoDvJ53/ysjkojX05G/o2mwuxEFBiXw=";
+    };
+    dontUnpack = true;
+    installPhase = ''
+      install -Dm755 "$src" "$out/bin/herdr"
+    '';
+  };
+
+  antigravity-cli = pkgs.stdenvNoCC.mkDerivation {
+    pname = "antigravity-cli";
+    version = "1.5.21";
+    src = pkgs.fetchurl {
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.21-5949881047711744/linux-arm/cli_linux_arm64.tar.gz";
+      hash = "sha512-H2844tSBYYAHbpKhlDvsgC3QYDEdZlxHcB/MnOESvaooKqgvO1sH/KVvzjW8Br47Wy/C2rwXurOKyqA1gdsMhg==";
+    };
+    sourceRoot = ".";
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    dontConfigure = true;
+    dontBuild = true;
+    installPhase = ''
+      install -Dm755 antigravity "$out/bin/agy"
+    '';
+  };
+
   aiSkillsSync = pkgs.writeShellApplication {
     name = "ai-skills-sync";
     runtimeInputs = [ pkgs.coreutils ];
@@ -84,7 +113,7 @@ in
     xh
     yq
     delta
-    tmux
+    herdr
     neovim
 
     # Nix & appsec CLI
@@ -116,6 +145,7 @@ in
     sqlite
 
     # AI agents & skills helper
+    antigravity-cli
     claude-code
     opencode
     aiSkillsSync
