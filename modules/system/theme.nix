@@ -8,6 +8,10 @@ let
       stylix = {
         enable = true;
         autoEnable = true;
+        # nixpkgs and Home Manager track 27.05, but Stylix master still targets
+        # the 26.11 release. The warning is expected on unstable; drop this
+        # when Stylix bumps its release.
+        enableReleaseChecks = false;
         polarity = "dark";
         base16Scheme = ./gruvbox-paper.yaml;
 

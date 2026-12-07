@@ -41,8 +41,9 @@
           sqlite
           tailwindcss-language-server
           # Nightly follows Neovim master (currently 0.13-dev); config lives in
-          # ~/.config/nvim (own repo), not managed here.
-          inputs.neovim-nightly.packages.${system}.default
+          # ~/.config/nvim (own repo), not managed here. Nix-on-Droid uses the
+          # cached nixpkgs build instead of compiling nightly inside proot.
+          (if isNixOnDroid then neovim else inputs.neovim-nightly.packages.${system}.default)
           typescript
           typescript-language-server
           vscode-langservers-extracted
@@ -56,17 +57,19 @@
           nix-output-monitor
           nvd
           herdr
-          # hc: herdr-app's terminal core. Needed on every machine the desktop
-          # app reaches (hc machine add), not only where the app runs.
-          herdr-core
           claude-code
           opencode
-          opencode-desktop
           antigravity-cli
         ])
         ++ lib.optionals (!isNixOnDroid) (
           with pkgs;
           [
+            # hc: herdr-app's terminal core. Needed on every machine the desktop
+            # app reaches (hc machine add), not only where the app runs.
+            # Uncached on aarch64-linux; compiling Rust inside Android proot hits
+            # glibc allocator corruption.
+            herdr-core
+            opencode-desktop
             nil
             bun
             deno
