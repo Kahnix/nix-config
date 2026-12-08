@@ -44,11 +44,15 @@ let
         # One failing derivation must not discard the builds that already
         # finished; the rest of the system still gets built and activated.
         keep-going = true;
+        # Trigger GC mid-build if free space drops below 10 GiB until 30 GiB is free,
+        # preventing rebuilds from failing with "no space left on device".
+        min-free = 10 * 1024 * 1024 * 1024;
+        max-free = 30 * 1024 * 1024 * 1024;
       };
-      # Weekly: drop generations older than two weeks, then dedupe the store.
+      # Weekly: drop generations older than a week, then dedupe the store.
       gc = {
         automatic = true;
-        options = "--delete-older-than 14d";
+        options = "--delete-older-than 7d";
       };
       optimise.automatic = true;
     };
@@ -57,6 +61,11 @@ let
   };
 in
 {
-  flake.modules.nixos.nix = nixSettings;
+  flake.modules.nixos.nix = {
+    imports = [ nixSettings ];
+    # Deduplicate store files via hardlinks as they are added (Linux only;
+    # nix-darwin relies on periodic optimise.automatic instead).
+    nix.settings.auto-optimise-store = true;
+  };
   flake.modules.darwin.nix = nixSettings;
 }

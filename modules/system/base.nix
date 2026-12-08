@@ -14,6 +14,8 @@ in
     imports = [
       basePackages
     ];
+    # Cap persistent systemd journal size so /var/log doesn't grow to gigabytes.
+    services.journald.settings.Journal.SystemMaxUse = "500M";
   };
   flake.modules.darwin.base = basePackages;
 }
