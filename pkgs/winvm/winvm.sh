@@ -260,7 +260,7 @@ qemu_args() {
     -device "nvme,drive=system,serial=WINVM0001,bootindex=1"
     -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$SSH_PORT-:22,hostfwd=tcp:127.0.0.1:$RDP_PORT-:3389,hostfwd=tcp:127.0.0.1:$GUEST_ST_PORT-:22000"
     -device "virtio-net-pci,netdev=net0"
-    -monitor "unix:$S/monitor.sock,server,nowait" -pidfile "$S/qemu.pid"
+    -monitor "unix:$S/monitor.sock,server,nowait" -qmp "unix:$S/qmp.sock,server,nowait" -pidfile "$S/qemu.pid"
   )
   if [ "$mode" = install ]; then
     if [ "$WINVM_GUEST_ARCH" = arm64 ]; then
@@ -294,7 +294,7 @@ launch_qemu() {
     qemu="qemu-system-x86_64"
   fi
   qemu_args "$mode" "$console"
-  rm -f "$S/qemu.pid" "$S/monitor.sock"
+  rm -f "$S/qemu.pid" "$S/monitor.sock" "$S/qmp.sock"
   nohup "$qemu" "${ARGS[@]}" >"$S/qemu.log" 2>&1 &
   for ((i = 0; i < 10; i++)); do
     if vm_running; then

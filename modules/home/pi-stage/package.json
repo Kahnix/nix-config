@@ -1,0 +1,26 @@
+{
+  "name": "pi-stage",
+  "version": "0.1.0",
+  "description": "Background-first, zero-focus-steal computer use for Pi across QEMU/winvm, Hyprland, and macOS",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "computer-use",
+    "qemu",
+    "hyprland",
+    "macos"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}
