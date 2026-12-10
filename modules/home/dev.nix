@@ -87,6 +87,7 @@
             gcc
             # Linux FHS wrapper; macOS installs the burp-suite Homebrew cask.
             burpsuite
+            remmina
             wl-clipboard
             herdr-desktop
             # Upstream's `history_stats_button_opens_and_closes_the_dialog`
