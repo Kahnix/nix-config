@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "anti-slop": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795180902,
-        "narHash": "sha256-GUyPkrK93zhMhd0qKms7aifHd62xI8pkXA4f087/RuY=",
-        "ref": "refs/heads/main",
-        "rev": "63dbb09f73438e550a6991dc6d778f979ffbf183",
-        "revCount": 38,
-        "type": "git",
-        "url": "https://github.com/dmmulroy/anti-slop"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/dmmulroy/anti-slop"
-      }
-    },
     "berkeley-mono-nerd": {
       "flake": false,
       "locked": {
@@ -260,7 +244,6 @@
     },
     "root": {
       "inputs": {
-        "anti-slop": "anti-slop",
         "berkeley-mono-nerd": "berkeley-mono-nerd",
         "cloudflare-skills": "cloudflare-skills",
         "home-manager": "home-manager",

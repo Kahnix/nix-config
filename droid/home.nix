@@ -156,19 +156,10 @@ in
     pack "${inputs.ponytail}/skills" [
       "ponytail"
       "ponytail-audit"
-      "ponytail-debt"
-      "ponytail-gain"
-      "ponytail-help"
       "ponytail-review"
     ]
     // pack "${inputs.cloudflare-skills}/skills" [
-      "agents-sdk"
       "cloudflare"
-      "cloudflare-email-service"
-      "cloudflare-one"
-      "cloudflare-one-migrations"
-      "durable-objects"
-      "turnstile-spin"
       "web-perf"
       "workers-best-practices"
       "wrangler"
@@ -179,9 +170,6 @@ in
     ]
     // pack "${inputs.janestreet-skills}" [
       "socratic-tutor"
-    ]
-    // pack "${inputs.anti-slop}/skills" [
-      "install-anti-slop"
     ]
     // {
       ".agents/skills/design-taste-frontend" = {

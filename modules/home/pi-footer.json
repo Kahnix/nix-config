@@ -5,7 +5,7 @@
   "lines": [
     [
       {
-        "id": "model-provider-mxi18tt0-5zj4s9",
+        "id": "model-provider-mxi1qu9u-n73s64",
         "type": "model-provider",
         "enabled": true,
         "options": {
@@ -17,7 +17,7 @@
         }
       },
       {
-        "id": "thinking-level-mxi18tt0-l7xcsi",
+        "id": "thinking-level-mxi1qu9u-8zyhn6",
         "type": "thinking-level",
         "enabled": true,
         "options": {
@@ -31,7 +31,7 @@
         }
       },
       {
-        "id": "text-verbosity-mxi18tt0-hnzcdt",
+        "id": "text-verbosity-mxi1qu9u-w4x3sv",
         "type": "text-verbosity",
         "enabled": true,
         "options": {
@@ -45,7 +45,7 @@
         }
       },
       {
-        "id": "context-length-mxi18tt0-flq875",
+        "id": "context-length-mxi1qu9u-hdi4ub",
         "type": "context-length",
         "enabled": true,
         "options": {
@@ -66,7 +66,7 @@
         }
       },
       {
-        "id": "git-branch-mxi18tt0-pxuiyr",
+        "id": "git-branch-mxi1qu9u-f9q7jk",
         "type": "git-branch",
         "enabled": true,
         "options": {
@@ -83,7 +83,7 @@
         }
       },
       {
-        "id": "git-diff-mxi18tt0-q2qrob",
+        "id": "git-diff-mxi1qu9u-q9uuis",
         "type": "git-diff",
         "enabled": true,
         "options": {
@@ -98,7 +98,7 @@
         }
       },
       {
-        "id": "cost-mxi18tt0-k6rsus",
+        "id": "cost-mxi1qu9u-d24qwv",
         "type": "cost",
         "enabled": true,
         "options": {
@@ -112,7 +112,7 @@
         }
       },
       {
-        "id": "total-time-mxi18tt0-6sh3ym",
+        "id": "total-time-mxi1qu9u-sqfyia",
         "type": "total-time",
         "enabled": true,
         "options": {
@@ -126,13 +126,13 @@
     ]
   ],
   "separator": "dot",
-  "separatorFg": "default",
+  "separatorFg": "ansi256:1",
   "separatorBg": "default",
   "iconMode": "nerd",
   "minimalist": false,
   "terminal": {
     "widthMode": "full",
-    "colorLevel": "ansi256"
+    "colorLevel": "truecolor"
   },
   "extensionStatusRow": {
     "hiddenKeys": [],

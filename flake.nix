@@ -77,12 +77,6 @@
       url = "github:janestreet/agent_skills";
       flake = false;
     };
-    # Oxlint rules that reject low-evidence TypeScript, by Cloudflare's
-    # Dillon Mulroy. The skill vendors the plugin into a project.
-    anti-slop = {
-      url = "git+https://github.com/dmmulroy/anti-slop";
-      flake = false;
-    };
 
     # Hex voice agent for opencode
     opencode-hex = {

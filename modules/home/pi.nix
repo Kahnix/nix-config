@@ -49,8 +49,6 @@
           }
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@tintinweb/pi-tasks"
-          "npm:@heyhuynhgiabuu/pi-pretty"
-          "npm:pi-footer"
           "npm:@pi-vault/pi-usage"
           "npm:pi-web-access"
         ];

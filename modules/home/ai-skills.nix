@@ -38,44 +38,16 @@ in
       # copied here so every host gets them from the flake.
       home.file =
         pack ./skills [
-          "antislop"
-          "antislop-code"
-          "antislop-copywriting"
-          "antislop-human"
-          "antislop-layoutmobile"
-          "antislop-ui"
-          "brandkit"
-          "design-taste-frontend-v1"
-          "full-output-enforcement"
-          "gpt-taste"
-          "high-end-visual-design"
-          "image-to-code"
-          "imagegen-frontend-mobile"
-          "imagegen-frontend-web"
-          "industrial-brutalist-ui"
-          "minimalist-ui"
           "polya-coach"
-          "redesign-existing-projects"
           "rex"
-          "sandbox-sdk"
-          "stitch-design-taste"
         ]
         // pack "${inputs.ponytail}/skills" [
           "ponytail"
           "ponytail-audit"
-          "ponytail-debt"
-          "ponytail-gain"
-          "ponytail-help"
           "ponytail-review"
         ]
         // pack "${inputs.cloudflare-skills}/skills" [
-          "agents-sdk"
           "cloudflare"
-          "cloudflare-email-service"
-          "cloudflare-one"
-          "cloudflare-one-migrations"
-          "durable-objects"
-          "turnstile-spin"
           "web-perf"
           "workers-best-practices"
           "wrangler"
@@ -86,9 +58,6 @@ in
         ]
         // pack "${inputs.janestreet-skills}" [
           "socratic-tutor"
-        ]
-        // pack "${inputs.anti-slop}/skills" [
-          "install-anti-slop"
         ]
         // {
           # The repo keeps this skill at a different path than its name.

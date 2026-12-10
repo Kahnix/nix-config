@@ -48,10 +48,6 @@
       url = "github:janestreet/agent_skills";
       flake = false;
     };
-    anti-slop = {
-      url = "git+https://github.com/dmmulroy/anti-slop";
-      flake = false;
-    };
   };
 
   outputs =

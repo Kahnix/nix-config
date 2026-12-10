@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "anti-slop": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795180902,
-        "narHash": "sha256-GUyPkrK93zhMhd0qKms7aifHd62xI8pkXA4f087/RuY=",
-        "ref": "refs/heads/main",
-        "rev": "63dbb09f73438e550a6991dc6d778f979ffbf183",
-        "revCount": 38,
-        "type": "git",
-        "url": "https://github.com/dmmulroy/anti-slop"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/dmmulroy/anti-slop"
-      }
-    },
     "antigravity-nix": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -871,7 +855,6 @@
     "root": {
       "inputs": {
         "ai-usagebar": "ai-usagebar",
-        "anti-slop": "anti-slop",
         "antigravity-nix": "antigravity-nix",
         "berkeley-mono-nerd": "berkeley-mono-nerd",
         "cachyos-settings-nix": "cachyos-settings-nix",
