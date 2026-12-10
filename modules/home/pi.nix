@@ -2,6 +2,7 @@
 {
   flake.modules.homeManager.dev =
     {
+      config,
       lib,
       pkgs,
       ...
@@ -37,7 +38,6 @@
 
           # Core dev workflow (borrowed from wimpysworld/nix-config).
           "npm:context-mode"
-          "git:github.com/nicobailon/pi-mcp-adapter"
           "npm:@tintinweb/pi-subagents"
           "npm:pi-lens"
           {
@@ -51,33 +51,34 @@
           "npm:@tintinweb/pi-tasks"
           "npm:@heyhuynhgiabuu/pi-pretty"
           "npm:pi-footer"
-          "npm:@marckrenn/pi-sub-core"
+          "npm:@pi-vault/pi-usage"
           "npm:pi-web-access"
         ];
       };
-      piFooterConfig = {
-        version = 1;
-        enabled = true;
-        preset = "powerline";
-        iconMode = "nerd";
-      };
     in
     {
-      home.packages =
-        [ piPackage ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-          pkgs.grim
-          pkgs.wtype
-          pkgs.ydotool
-        ];
+      home.packages = [
+        piPackage
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        pkgs.grim
+        pkgs.wtype
+        pkgs.ydotool
+      ];
 
       home.file = {
         ".pi/agent/settings.json" = {
           text = builtins.toJSON piSettings;
           force = true;
         };
+        # Mutable out-of-store symlinks so `/footer` in pi (and direct JSON edits)
+        # write straight back to the repo without needing a rebuild.
         ".pi/agent/extensions/pi-footer.json" = {
-          text = builtins.toJSON piFooterConfig;
+          source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home/pi-footer.json";
+          force = true;
+        };
+        ".pi-lens/config.json" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home/pi-lens.json";
           force = true;
         };
         ".pi/agent/packages/pi-stage" = {
