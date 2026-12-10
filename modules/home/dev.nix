@@ -75,8 +75,10 @@
           # app reaches (hc machine add), not only where the app runs.
           herdr-core
           claude-code
-          opencode
-          opencode-desktop
+          # Track latest upstream opencode (2.5.1+ for Google AI Ultra login)
+          # via numtide/llm-agents.nix + cache.numtide.com instead of nixpkgs.
+          inputs.llm-agents.packages.${system}.opencode
+          inputs.llm-agents.packages.${system}.opencode2-desktop
           antigravity-cli
         ])
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (

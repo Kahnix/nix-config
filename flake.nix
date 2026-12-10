@@ -115,6 +115,10 @@
     neovim-nightly = {
       url = "github:nix-community/neovim-nightly-overlay";
     };
+
+    # Daily-updated AI coding agents, cached at cache.numtide.com. Kept on its
+    # own nixpkgs pin so store paths match the binary cache instead of rebuilding.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   # Dendritic layout: every .nix file under ./modules is a flake-parts module.
