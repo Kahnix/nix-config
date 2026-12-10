@@ -53,11 +53,13 @@
           "npm:pi-footer"
           "npm:@marckrenn/pi-sub-core"
           "npm:pi-web-access"
-
-          # Learning & Socratic tutoring.
-          "npm:pi-ebb"
-          "npm:pi-learn"
         ];
+      };
+      piFooterConfig = {
+        version = 1;
+        enabled = true;
+        preset = "powerline";
+        iconMode = "nerd";
       };
     in
     {
@@ -72,6 +74,10 @@
       home.file = {
         ".pi/agent/settings.json" = {
           text = builtins.toJSON piSettings;
+          force = true;
+        };
+        ".pi/agent/extensions/pi-footer.json" = {
+          text = builtins.toJSON piFooterConfig;
           force = true;
         };
         ".pi/agent/packages/pi-stage" = {
