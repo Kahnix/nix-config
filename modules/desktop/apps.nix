@@ -5,7 +5,6 @@ in
 {
   unfreePackages = [
     "discord"
-    "burpsuite"
     "discord-unwrapped"
     "firefox-bin"
     "firefox-bin-unwrapped"
@@ -265,9 +264,7 @@ in
 
       home.sessionVariables = {
         BROWSER = "firefox";
-        ELECTRON_OZONE_PLATFORM_HINT = "auto";
         MOZ_ENABLE_WAYLAND = "1";
-        NIXOS_OZONE_WL = "1";
       };
     };
 }

@@ -17,7 +17,7 @@ in
   };
 
   flake.modules.nixos.host-wsl =
-    { config, pkgs, ... }:
+    { config, ... }:
     {
       imports = [ inputs.nixos-wsl.nixosModules.default ];
 
@@ -35,8 +35,6 @@ in
         AllowUsers = [ config.my.user ];
         MaxAuthTries = 3;
       };
-
-      environment.systemPackages = [ pkgs.nano ];
 
       home-manager.users.${config.my.user}.programs.fish.shellAliases.rebuild = "nh os switch -H wsl";
 

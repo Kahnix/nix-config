@@ -1,12 +1,41 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  inherit (config) mkNixdConfig;
+in
 {
   # claude-code ships under Anthropic's proprietary licence.
   unfreePackages = [
+    "burpsuite"
     "claude-code"
     "antigravity-cli"
     "antigravity"
     "antigravity-ide"
   ];
+
+  # Desktop GUI developer tools (attached on NixOS desktop and macOS, not WSL).
+  flake.modules.homeManager.dev-gui =
+    { lib, pkgs, ... }:
+    let
+      system = pkgs.stdenv.hostPlatform.system;
+    in
+    {
+      home.packages =
+        [
+          inputs.llm-agents.packages.${system}.opencode2-desktop
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+          with pkgs;
+          [
+            # Linux FHS wrapper; macOS installs the burp-suite Homebrew cask.
+            burpsuite
+            remmina
+            herdr-desktop
+            # Antigravity app; nixpkgs' `antigravity` is only an alias for
+            # antigravity-ide, so the desktop app comes from the flake.
+            inputs.antigravity-nix.packages.${system}.google-antigravity
+          ]
+        );
+    };
 
   flake.modules.homeManager.dev =
     {
@@ -78,23 +107,9 @@
           # Track latest upstream opencode (2.5.1+ for Google AI Ultra login)
           # via numtide/llm-agents.nix + cache.numtide.com instead of nixpkgs.
           inputs.llm-agents.packages.${system}.opencode
-          inputs.llm-agents.packages.${system}.opencode2-desktop
           antigravity-cli
         ])
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
-          with pkgs;
-          [
-            gcc
-            # Linux FHS wrapper; macOS installs the burp-suite Homebrew cask.
-            burpsuite
-            remmina
-            wl-clipboard
-            herdr-desktop
-            # Antigravity app; nixpkgs' `antigravity` is only an alias for
-            # antigravity-ide, so the desktop app comes from the flake.
-            inputs.antigravity-nix.packages.${system}.google-antigravity
-          ]
-        );
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.gcc ];
 
       # Helix config is generated: ~/.config/helix/{config,languages}.toml are
       # read-only store symlinks, so editor settings live here. Stylix's helix
@@ -178,25 +193,7 @@
             # configuration in the live flake checkout, not a store copy.
             nixd = {
               args = [ "--semantic-tokens=true" ];
-              config.nixd =
-                let
-                  flake = ''(builtins.getFlake "${config.home.homeDirectory}/nix-config")'';
-                  system =
-                    if pkgs.stdenv.hostPlatform.isDarwin then
-                      "${flake}.darwinConfigurations.macbook-pro-m4"
-                    else if osConfig.wsl.enable or false then
-                      "${flake}.nixosConfigurations.wsl"
-                    else
-                      "${flake}.nixosConfigurations.nixos";
-                in
-                {
-                  formatting.command = [ "nixfmt" ];
-                  nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-                  options = {
-                    ${if pkgs.stdenv.hostPlatform.isDarwin then "nix-darwin" else "nixos"}.expr = "${system}.options";
-                    home-manager.expr = "${system}.options.home-manager.users.type.getSubOptions [ ]";
-                  };
-                };
+              config.nixd = mkNixdConfig { inherit config osConfig pkgs; };
             };
             clangd.args = [
               "--background-index"

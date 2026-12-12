@@ -24,7 +24,7 @@
       piSettings = {
         theme = "noctalia";
         defaultProvider = "google-ai-ultra";
-        defaultModel = "gemini-4-hydrogen";
+        defaultModel = "gemini-4-neon";
         hideThinkingBlock = false;
         enableSkillCommands = true;
 

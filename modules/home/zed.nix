@@ -1,14 +1,13 @@
 {
-  # Zed beside Helix (hx stays EDITOR). Skipped on WSL, which has no desktop.
-  flake.modules.homeManager.dev =
+  # Zed beside Helix (hx stays EDITOR). Desktop hosts only (dev-gui).
+  flake.modules.homeManager.dev-gui =
     {
       lib,
-      osConfig,
       pkgs,
       ...
     }:
     {
-      programs.zed-editor = lib.mkIf (!(osConfig.wsl.enable or false)) {
+      programs.zed-editor = {
         enable = true;
 
         # Extensions referenced by the settings below; Zed installs them on

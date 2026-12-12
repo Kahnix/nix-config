@@ -1,6 +1,7 @@
 { config, inputs, ... }:
 let
   modules = config.flake.modules.nixos;
+  homeModules = config.flake.modules.homeManager;
 in
 {
   # Desktop: Ryzen 3700X, NVIDIA (580 legacy driver), 3440x1440 ultrawide.
@@ -142,7 +143,10 @@ in
 
       environment.systemPackages = [ pkgs.pciutils ];
 
-      home-manager.users.${config.my.user}.programs.fish.shellAliases.rebuild = "nh os switch -H nixos";
+      home-manager.users.${config.my.user} = {
+        imports = [ homeModules.dev-gui ];
+        programs.fish.shellAliases.rebuild = "nh os switch -H nixos";
+      };
 
       system.stateVersion = "26.05";
     };

@@ -21,7 +21,7 @@ in
   };
 
   flake.modules.darwin.host-macbook-pro-m4 =
-    { config, pkgs, ... }:
+    { config, ... }:
     {
       nixpkgs.hostPlatform = "aarch64-darwin";
       system.primaryUser = "kacperdaniel";
@@ -66,15 +66,16 @@ in
         };
       };
 
-      environment.systemPackages = [ pkgs.nano ];
-
       home-manager.users.${config.system.primaryUser} =
         { config, pkgs, ... }:
         let
           androidSdk = "${config.home.homeDirectory}/Library/Android/sdk";
         in
         {
-          imports = [ homeModules.darwin-desktop ];
+          imports = [
+            homeModules.darwin-desktop
+            homeModules.dev-gui
+          ];
 
           # Android / React Native toolchain.
           home.packages = with pkgs; [

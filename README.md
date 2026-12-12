@@ -18,10 +18,15 @@ owns one feature and contributes `flake.modules.nixos.<name>`,
 `flake.modules.darwin.<name>` and/or `flake.modules.homeManager.<name>`; a NixOS
 feature brings its Home Manager half along through `home-manager.sharedModules`.
 
+- `.tack/`: [Tack](https://docs.manic.systems/tack/) input pins (`pins.toml`)
+  and lockfile (`pins.lock.json`), consumed by `flake.nix` via `import ./.tack`.
+  Use `tack look`, `tack update` (or `tack update core` / `ai` / `skills`), and
+  `tack undo`.
 - `modules/hosts/`: one file (or directory) per machine, listing the features
   it uses plus host-only settings (hardware, locale, firewall interfaces).
 - `modules/system/`: shared system pieces (`nix`, `user`, `theme`, `ssh`, ...).
-  `user` wires Home Manager and its shared `base`, `shell` and `dev` modules.
+  `user` wires Home Manager and its shared `base`, `shell` and `dev` modules;
+  desktop hosts also attach `dev-gui` (VS Code, Zed, GUI dev tools).
 - `modules/desktop/`, `modules/audio/`, `modules/hardware/`, `gaming.nix`,
   `streaming.nix`, `virtualisation.nix`: desktop host features.
 - `modules/home/`: Home Manager-only modules.
@@ -40,12 +45,7 @@ the flake can see them. `nix fmt` formats the tree with nixfmt.
 
 Helix is `EDITOR`/`VISUAL`. Its `config.toml` and `languages.toml` are generated
 by Home Manager in `modules/home/dev.nix`, and Stylix supplies the theme. The
-same module installs the LSP/formatter toolchain that Helix, Mitos, and Zed share.
-
-Mitos (`ms` / `mitos`) is installed alongside Helix on every host via
-`modules/home/mitos.nix`. It inherits Helix's `settings`, `languages`, `themes`,
-and `extraPackages` (migrated to Mitos's canonical config schema and validated
-at build time), while accepting Mitos-specific overrides under `programs.mitos`.
+same module installs the LSP/formatter toolchain that Helix, VS Code, and Zed share.
 
 Zed is installed on graphical hosts as the unwrapped cache.nixos.org build and
 fetches its own language servers. Its settings and extensions live in
@@ -57,9 +57,8 @@ Agent skills are shared by every agent: Zed and OpenCode read
 `~/.gemini/config/skills` (Antigravity), so all four see one set.
 `modules/home/ai-skills.nix` pins Ponytail, Cloudflare, Supabase, Jane
 Street's socratic-tutor, and the Taste skill, and installs the skills vendored
-under `modules/home/skills/`. Update the packs with `nix flake update ponytail
-taste-skill cloudflare-skills supabase-skills janestreet-skills`; add a new
-skill to `modules/home/skills/` and its name to the list, instead of running
+under `modules/home/skills/`. Update the packs with `tack update skills`; add a
+new skill to `modules/home/skills/` and its name to the list, instead of running
 `npx skills add`.
 
 ## Apply
@@ -93,7 +92,7 @@ Bootstrap Nix-on-Droid on Android (Magic V2 — lives in its own `droid/` sub-fl
    ```
 4. For inbound SSH over Tailscale/LAN on port `8022`, add your public keys to `~/.ssh/authorized_keys` (`chmod 600`) and run `sshd-start`.
 
-Every host collects garbage weekly (generations older than 14 days) and
+Every host collects garbage weekly (generations older than 7 days) and
 deduplicates the store.
 
 ## Hyprland Desktop

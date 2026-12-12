@@ -5,6 +5,8 @@ let
       environment.systemPackages = with pkgs; [
         curl
         git
+        nano
+        tack
         wget
       ];
     };

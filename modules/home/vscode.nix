@@ -1,27 +1,20 @@
+{ config, ... }:
+let
+  inherit (config) mkNixdConfig;
+in
 {
   unfreePackages = [ "vscode" ];
 
-  # Vanilla VS Code beside Helix (hx stays EDITOR). Skipped on WSL, which has no desktop.
-  flake.modules.homeManager.dev =
+  # Vanilla VS Code beside Helix (hx stays EDITOR). Desktop hosts only (dev-gui).
+  flake.modules.homeManager.dev-gui =
     {
       config,
-      lib,
       osConfig,
       pkgs,
       ...
     }:
-    let
-      flake = ''(builtins.getFlake "${config.home.homeDirectory}/nix-config")'';
-      system =
-        if pkgs.stdenv.hostPlatform.isDarwin then
-          "${flake}.darwinConfigurations.macbook-pro-m4"
-        else if osConfig.wsl.enable or false then
-          "${flake}.nixosConfigurations.wsl"
-        else
-          "${flake}.nixosConfigurations.nixos";
-    in
     {
-      programs.vscode = lib.mkIf (!(osConfig.wsl.enable or false)) {
+      programs.vscode = {
         enable = true;
 
         # Chromium/Electron only auto-detects gnome-keyring under GNOME/XFCE;
@@ -72,14 +65,7 @@
             "nix.serverPath" = "nixd";
             # nix.formatterPath is ignored when nix.enableLanguageServer is true;
             # nixd owns both formatting and flake/HM option completion here.
-            "nix.serverSettings".nixd = {
-              formatting.command = [ "nixfmt" ];
-              nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-              options = {
-                ${if pkgs.stdenv.hostPlatform.isDarwin then "nix-darwin" else "nixos"}.expr = "${system}.options";
-                home-manager.expr = "${system}.options.home-manager.users.type.getSubOptions [ ]";
-              };
-            };
+            "nix.serverSettings".nixd = mkNixdConfig { inherit config osConfig pkgs; };
 
             "telemetry.telemetryLevel" = "off";
           };

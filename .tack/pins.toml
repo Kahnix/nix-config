@@ -1,0 +1,136 @@
+# tack pins — edit by hand or with `tack add / rm / alias`
+# nix reads pins.lock.json; this file drives `tack update`
+
+[all_follow]
+nixpkgs = "nixpkgs"
+flake-parts = "flake-parts"
+home-manager = "home-manager"
+
+[omit_inputs]
+names = ["flake-compat", "pre-commit-hooks", "treefmt-nix"]
+
+[groups.core]
+
+[groups.ai]
+
+[groups.skills]
+type = "fetch"
+
+# --- Core OS & framework pins ---
+
+# Shared package set for all hosts. nixos-unstable (not nixpkgs-unstable):
+# the channel only advances once Hydra has built and tested the release
+# jobs, so heavy packages (zed, telegram, ...) are in cache.nixos.org.
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+group = "core"
+
+# NixOS on WSL.
+[inputs.nixos-wsl]
+url = "github:nix-community/NixOS-WSL/main"
+group = "core"
+
+# User-level config: shell, git, helix, tmux, packages.
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+group = "core"
+
+# macOS system configuration tracks the same unstable package set.
+[inputs.darwin]
+url = "github:nix-darwin/nix-darwin"
+group = "core"
+
+# Stylix
+[inputs.stylix]
+url = "github:nix-community/stylix"
+group = "core"
+
+# Outputs are assembled by flake-parts from every module under ./modules.
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+follows = { nixpkgs-lib = "nixpkgs" }
+group = "core"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+group = "core"
+
+# --- AI tools & agents ---
+
+# Daily-updated AI coding agents, cached at cache.numtide.com. Kept on its
+# own nixpkgs pin so store paths match the binary cache instead of rebuilding.
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+exclude_follow = ["nixpkgs"]
+group = "ai"
+
+[inputs.antigravity-nix]
+url = "github:jacopone/antigravity-nix"
+group = "ai"
+
+# AI plan quotas (Claude, Antigravity, OpenCode Go): CLI + TUI built from
+# source on Linux; macOS uses the signed release bundle below.
+[inputs.ai-usagebar]
+url = "github:akitaonrails/ai-usagebar"
+group = "ai"
+
+[inputs.ai-usagebar-darwin]
+url = "https://github.com/akitaonrails/ai-usagebar/releases/download/{tag}/ai-usagebar-macos-aarch64.tar.gz"
+type = "fixed"
+tag = "v{version}"
+unpack = "file"
+group = "ai"
+
+# --- AI agent skills (shared by Zed, OpenCode, Claude Code, Antigravity, Pi) ---
+
+[inputs.ponytail]
+url = "github:DietrichGebert/ponytail"
+group = "skills"
+
+[inputs.taste-skill]
+url = "github:Leonxlnx/taste-skill"
+group = "skills"
+
+[inputs.cloudflare-skills]
+url = "github:cloudflare/skills"
+group = "skills"
+
+[inputs.supabase-skills]
+url = "github:supabase/agent-skills"
+group = "skills"
+
+[inputs.janestreet-skills]
+url = "github:janestreet/agent_skills"
+group = "skills"
+
+# --- Desktop, kernel, fonts, and apps ---
+
+# CachyOS kernels. Kept on its own nixpkgs pin: the cache key is the
+# derivation built by this flake's own lock (nyx-cache.chaotic.cx).
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx/main"
+exclude_follow = ["nixpkgs"]
+
+# CachyOS sysctl/udev/systemd tuning as a NixOS module; areas enabled in modules/system/cachyos-settings.nix.
+[inputs.cachyos-settings-nix]
+url = "github:Daaboulex/cachyos-settings-nix"
+
+# Nerd Font patched Berkeley Mono. Private: Berkeley Mono is a paid, per-person font.
+# Fetched over SSH, so updating needs a GitHub key with access to the repo.
+[inputs.berkeley-mono-nerd]
+url = "git+ssh://git@github.com/Kahnix/berkeley-mono-nerd"
+type = "fetch"
+
+# Official Jagex Launcher (Linux beta); own package, Kahnix/jagex-launcher-nix.
+[inputs.jagex-launcher]
+url = "github:Kahnix/jagex-launcher-nix"
+
+# Rex terminal multiplexer server/CLI (prebuilt release binaries).
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+
+# Neovim nightly (currently 0.13-dev). Kept on its own nixpkgs pin: the
+# overlay's tree-sitter vendor hashes are built against it.
+[inputs.neovim-nightly]
+url = "github:nix-community/neovim-nightly-overlay"
+exclude_follow = ["nixpkgs"]

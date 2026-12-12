@@ -3,20 +3,18 @@ let
   # Real plan quotas for Claude, Antigravity, and OpenCode Go, read with the
   # logins those tools already have. One tool drives every surface: the macOS
   # menu bar, the Quickshell bar and control center, and a TUI/CLI for headless hosts.
-  version = "1.52.2";
+  version =
+    (builtins.fromJSON (builtins.readFile ../../.tack/pins.lock.json)).ai-usagebar-darwin.version;
 
   # macOS: the signed release bundle, which is the only build that ships the
   # menu-bar app (AI Usage.app). CLI and TUI come from the same archive so all
-  # three stay on one version. Bump `version` and the hash together.
+  # three stay on one version. Bumped automatically via Tack (`tack update ai`).
   darwinBundle =
     pkgs:
     pkgs.stdenvNoCC.mkDerivation {
       pname = "ai-usagebar";
       inherit version;
-      src = pkgs.fetchurl {
-        url = "https://github.com/akitaonrails/ai-usagebar/releases/download/v${version}/ai-usagebar-macos-aarch64.tar.gz";
-        sha256 = "ffa70d0e4a7be4ddbe684c84eaced1d816fdd17c82bfff1e53176b8bd5663d62";
-      };
+      src = inputs.ai-usagebar-darwin;
       sourceRoot = ".";
       # Re-signing or stripping would break the bundle's code signature,
       # which the Keychain checks before handing over Claude's credentials.
