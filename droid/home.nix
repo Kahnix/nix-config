@@ -171,6 +171,9 @@ in
     // pack "${inputs.janestreet-skills}" [
       "socratic-tutor"
     ]
+    // pack "${inputs.pytholic-skills}" [
+      "guided-implementation"
+    ]
     // {
       ".agents/skills/design-taste-frontend" = {
         source = "${inputs.taste-skill}/skills/taste-skill";

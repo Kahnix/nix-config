@@ -48,6 +48,10 @@
       url = "github:janestreet/agent_skills";
       flake = false;
     };
+    pytholic-skills = {
+      url = "github:pytholic/claude-skills";
+      flake = false;
+    };
   };
 
   outputs =

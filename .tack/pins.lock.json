@@ -16,6 +16,7 @@
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "ponytail": "github:DietrichGebert/ponytail",
+    "pytholic-skills": "github:pytholic/claude-skills",
     "rex": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
     "stylix": "github:nix-community/stylix",
     "supabase-skills": "github:supabase/agent-skills",
@@ -173,6 +174,19 @@
     "archive": {
       "hash": "sha256-4ruFpFdhoPXSuRD14myUR7hShl5HdJHK+6xvGeU302k=",
       "outHash": "sha256-0n4/XAAyVNyRQ/JG3bPdSVj/g+fpbIr5elm6gSBY2Z4="
+    },
+    "public": true
+  },
+  "pytholic-skills": {
+    "type": "github",
+    "owner": "pytholic",
+    "repo": "claude-skills",
+    "rev": "1f344bae710da41d83a43d3a98ff460ddb2372fa",
+    "narHash": "sha256-YeZpqKCoFceBRp10Z9I16Mkec4U613fyNVPX56fggus=",
+    "lastModified": 1796792503,
+    "archive": {
+      "hash": "sha256-MLBZCRRRf/0xiLyPIAxPv44AWH7J4TkAsRcCJBrKRsQ=",
+      "outHash": "sha256-u+hNjy+4Q1mTAgSBrh1l6dxUX1CUszxeqiZCYwiZpDE="
     },
     "public": true
   },

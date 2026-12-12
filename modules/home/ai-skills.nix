@@ -59,6 +59,9 @@ in
         // pack "${inputs.janestreet-skills}" [
           "socratic-tutor"
         ]
+        // pack "${inputs.pytholic-skills}" [
+          "guided-implementation"
+        ]
         // {
           # The repo keeps this skill at a different path than its name.
           ".agents/skills/design-taste-frontend" = {

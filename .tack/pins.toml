@@ -90,6 +90,10 @@ group = "skills"
 url = "github:janestreet/agent_skills"
 group = "skills"
 
+[inputs.pytholic-skills]
+url = "github:pytholic/claude-skills"
+group = "skills"
+
 # --- Desktop, kernel, fonts, and apps ---
 
 # CachyOS kernels. Kept on its own nixpkgs pin: the cache key is the

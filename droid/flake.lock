@@ -225,6 +225,22 @@
         "type": "github"
       }
     },
+    "pytholic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796792503,
+        "narHash": "sha256-YeZpqKCoFceBRp10Z9I16Mkec4U613fyNVPX56fggus=",
+        "owner": "pytholic",
+        "repo": "claude-skills",
+        "rev": "1f344bae710da41d83a43d3a98ff460ddb2372fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pytholic",
+        "repo": "claude-skills",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -251,6 +267,7 @@
         "nix-on-droid": "nix-on-droid",
         "nixpkgs": "nixpkgs",
         "ponytail": "ponytail",
+        "pytholic-skills": "pytholic-skills",
         "rex": "rex",
         "supabase-skills": "supabase-skills",
         "taste-skill": "taste-skill"
