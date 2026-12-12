@@ -51,16 +51,8 @@
           "npm:@tintinweb/pi-tasks"
           "npm:@pi-vault/pi-usage"
           "npm:pi-web-access"
-          {
-            source = "npm:mitsupi";
-            extensions = [
-              "extensions/btw.ts"
-              "extensions/review.ts"
-            ];
-            skills = [ ];
-            prompts = [ ];
-            themes = [ ];
-          }
+          "npm:@narumitw/pi-btw"
+          "npm:@narumitw/pi-worktree"
         ];
       };
     in

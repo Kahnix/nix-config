@@ -68,19 +68,6 @@ group = "ai"
 url = "github:jacopone/antigravity-nix"
 group = "ai"
 
-# AI plan quotas (Claude, Antigravity, OpenCode Go): CLI + TUI built from
-# source on Linux; macOS uses the signed release bundle below.
-[inputs.ai-usagebar]
-url = "github:akitaonrails/ai-usagebar"
-group = "ai"
-
-[inputs.ai-usagebar-darwin]
-url = "https://github.com/akitaonrails/ai-usagebar/releases/download/{tag}/ai-usagebar-macos-aarch64.tar.gz"
-type = "fixed"
-tag = "v{version}"
-unpack = "file"
-group = "ai"
-
 # --- AI agent skills (shared by Zed, OpenCode, Claude Code, Antigravity, Pi) ---
 
 [inputs.ponytail]

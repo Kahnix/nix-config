@@ -6,7 +6,6 @@ let
     base
     dev
     shell
-    ai-usage
   ];
 
   homeManagerSettings = user: {

@@ -11,7 +11,7 @@ Singleton {
   property bool launcherOpen: false
   property string launcherMode: "apps" // "apps" | "clipboard"
   property bool controlOpen: false
-  property string controlTab: "overview" // "overview" | "services" | "displays" | "wallpaper" | "ai"
+  property string controlTab: "overview" // "overview" | "services" | "displays" | "wallpaper"
   property bool calendarOpen: false
   property bool sessionOpen: false
   property bool keepAwake: false

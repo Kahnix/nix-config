@@ -281,35 +281,6 @@ Variants {
             }
           }
 
-          // AI plan quotas: one ring per provider, coloured by its highest active window.
-          BarButton {
-            visible: Usage.ready.length > 0
-            onClicked: Ui.openControlTab("ai")
-
-            Repeater {
-              model: Usage.ready
-
-              Row {
-                required property var modelData
-                readonly property var metric: Usage.primaryMetric(modelData)
-                spacing: 5
-
-                Ring {
-                  anchors.verticalCenter: parent.verticalCenter
-                  value: (metric?.percent ?? 0) / 100
-                  fill: Theme.level(metric?.percent ?? 0)
-                }
-                Label {
-                  anchors.verticalCenter: parent.verticalCenter
-                  monospace: true
-                  size: 11
-                  text: modelData.short_name
-                  color: Theme.muted
-                }
-              }
-            }
-          }
-
           Divider { visible: SystemTray.items.values.length > 0 }
 
           Repeater {

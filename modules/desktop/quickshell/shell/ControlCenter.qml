@@ -8,7 +8,7 @@ import Quickshell.Widgets
 
 // Bento-island control center anchored under the bar's right side.
 // Notifications stay pinned in their own left island; the right side is a
-// tabbed cluster of floating islands (Overview, Services, Displays, Wallpaper, AI).
+// tabbed cluster of floating islands (Overview, Services, Displays, Wallpaper).
 PanelWindow {
   id: win
 
@@ -35,7 +35,6 @@ PanelWindow {
 
   onVisibleChanged: {
     if (visible) {
-      Usage.refresh();
       Network.refresh();
       Displays.refresh();
       Wallpapers.refresh();
@@ -82,7 +81,6 @@ PanelWindow {
       else if (event.key === Qt.Key_2) { Ui.controlTab = "services"; Tailscale.refresh(); Docker.refresh(); }
       else if (event.key === Qt.Key_3) { Ui.controlTab = "displays"; Displays.refresh(); }
       else if (event.key === Qt.Key_4) { Ui.controlTab = "wallpaper"; Wallpapers.refresh(); }
-      else if (event.key === Qt.Key_5) { Ui.controlTab = "ai"; Usage.refresh(); }
     }
 
     RowLayout {
@@ -377,8 +375,7 @@ PanelWindow {
                   { id: "overview",  label: "Overview",  glyph: Theme.iDashboard },
                   { id: "services",  label: "Services",  glyph: Theme.iServer },
                   { id: "displays",  label: "Displays",  glyph: Theme.iMonitor },
-                  { id: "wallpaper", label: "Wallpaper", glyph: Theme.iImage },
-                  { id: "ai",        label: "AI",        glyph: Theme.iRobot }
+                  { id: "wallpaper", label: "Wallpaper", glyph: Theme.iImage }
                 ]
 
                 Rectangle {
@@ -421,7 +418,6 @@ PanelWindow {
                       if (modelData.id === "services") { Tailscale.refresh(); Docker.refresh(); }
                       else if (modelData.id === "displays") Displays.refresh();
                       else if (modelData.id === "wallpaper") Wallpapers.refresh();
-                      else if (modelData.id === "ai") Usage.refresh();
                     }
                   }
                 }
@@ -534,7 +530,7 @@ PanelWindow {
               }
             }
 
-            // Right stack: Sound (top) + Telemetry & AI Pulse (bottom).
+            // Right stack: Sound (top) + Telemetry (bottom).
             ColumnLayout {
               Layout.fillWidth: true
               Layout.fillHeight: true
@@ -670,143 +666,56 @@ PanelWindow {
                 }
               }
 
-              // ISLAND C: Telemetry Rings + AI Pulse.
+              // ISLAND C: Telemetry Rings.
               BentoCard {
                 Layout.fillWidth: true
-                implicitHeight: 158
+                implicitHeight: telemetryRow.implicitHeight + 24
 
-                ColumnLayout {
+                RowLayout {
+                  id: telemetryRow
                   anchors.fill: parent
                   anchors.margins: 12
                   spacing: 8
 
-                  RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 8
+                  Repeater {
+                    model: [
+                      { label: "CPU", val: Stats.cpu, sub: "load" },
+                      { label: "RAM", val: Stats.mem, sub: "used" },
+                      { label: "GPU", val: Math.max(0, Stats.gpu), sub: Stats.gpuTemp >= 0 ? Stats.gpuTemp + "°C" : "idle" }
+                    ]
 
-                    Repeater {
-                      model: [
-                        { label: "CPU", val: Stats.cpu, sub: "load" },
-                        { label: "RAM", val: Stats.mem, sub: "used" },
-                        { label: "GPU", val: Math.max(0, Stats.gpu), sub: Stats.gpuTemp >= 0 ? Stats.gpuTemp + "°C" : "idle" }
-                      ]
+                    ColumnLayout {
+                      required property var modelData
+                      Layout.fillWidth: true
+                      spacing: 3
 
-                      ColumnLayout {
-                        required property var modelData
-                        Layout.fillWidth: true
-                        spacing: 3
+                      Item {
+                        Layout.alignment: Qt.AlignHCenter
+                        implicitWidth: 46
+                        implicitHeight: 46
 
-                        Item {
-                          Layout.alignment: Qt.AlignHCenter
-                          implicitWidth: 46
-                          implicitHeight: 46
-
-                          Ring {
-                            anchors.fill: parent
-                            value: modelData.val / 100
-                            fill: Theme.level(modelData.val)
-                            thickness: 4
-                          }
-                          Label {
-                            anchors.centerIn: parent
-                            text: modelData.val + "%"
-                            monospace: true
-                            size: 11
-                            font.weight: Font.Bold
-                            color: Theme.bright
-                          }
+                        Ring {
+                          anchors.fill: parent
+                          value: modelData.val / 100
+                          fill: Theme.level(modelData.val)
+                          thickness: 4
                         }
                         Label {
-                          Layout.alignment: Qt.AlignHCenter
-                          text: modelData.label + " · " + modelData.sub
+                          anchors.centerIn: parent
+                          text: modelData.val + "%"
                           monospace: true
-                          size: 9
-                          color: Theme.muted
+                          size: 11
+                          font.weight: Font.Bold
+                          color: Theme.bright
                         }
                       }
-                    }
-                  }
-
-                  Rectangle {
-                    Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: Theme.cardBorder
-                  }
-
-                  // Compact AI quota strip (clicks through to AI tab).
-                  Rectangle {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    radius: Theme.radiusSmall
-                    color: aiStripMouse.containsMouse ? Theme.hover : Theme.card
-                    border.width: 1
-                    border.color: Theme.cardBorder
-
-                    RowLayout {
-                      anchors.fill: parent
-                      anchors.leftMargin: 10
-                      anchors.rightMargin: 10
-                      spacing: 10
-
-                      Glyph { glyph: Theme.iRobot; size: 14; color: Theme.accent }
-
-                      Repeater {
-                        model: Usage.ready.slice(0, 3)
-
-                        ColumnLayout {
-                          required property var modelData
-                          readonly property var primary: Usage.primaryMetric(modelData)
-                          readonly property real pct: primary?.percent ?? 0
-                          Layout.fillWidth: true
-                          spacing: 2
-
-                          RowLayout {
-                            Layout.fillWidth: true
-                            Label {
-                              text: modelData.display_name.split(" ")[0]
-                              size: 10
-                              color: modelData.stale ? Theme.faint : Theme.muted
-                              Layout.fillWidth: true
-                            }
-                            Label {
-                              text: Math.round(pct) + "%"
-                              monospace: true
-                              size: 10
-                              color: modelData.stale ? Theme.faint : Theme.level(pct)
-                            }
-                          }
-                          Rectangle {
-                            Layout.fillWidth: true
-                            implicitHeight: 4
-                            radius: 2
-                            color: Theme.alpha(Theme.text, 0.1)
-                            Rectangle {
-                              width: parent.width * Math.min(1, pct / 100)
-                              height: parent.height
-                              radius: 2
-                              color: modelData.stale ? Theme.faint : Theme.level(pct)
-                            }
-                          }
-                        }
-                      }
-
                       Label {
-                        visible: Usage.ready.length === 0
-                        Layout.fillWidth: true
-                        text: "AI Quotas"
-                        size: 11
+                        Layout.alignment: Qt.AlignHCenter
+                        text: modelData.label + " · " + modelData.sub
+                        monospace: true
+                        size: 9
                         color: Theme.muted
                       }
-
-                      Glyph { glyph: Theme.iChevronRight; size: 14; color: Theme.faint }
-                    }
-
-                    MouseArea {
-                      id: aiStripMouse
-                      anchors.fill: parent
-                      hoverEnabled: true
-                      cursorShape: Qt.PointingHandCursor
-                      onClicked: { Ui.controlTab = "ai"; Usage.refresh(); }
                     }
                   }
                 }
@@ -1717,146 +1626,6 @@ PanelWindow {
                       hoverEnabled: true
                       cursorShape: Qt.PointingHandCursor
                       onClicked: Wallpapers.select(modelData.path)
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-
-        // ───────────────────────────────────────────────────────────────────
-        // TAB 4: AI QUOTAS ISLAND
-        // ───────────────────────────────────────────────────────────────────
-        BentoCard {
-          Layout.fillWidth: true
-          Layout.fillHeight: true
-          visible: win.tab === "ai"
-
-          ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: 14
-            spacing: 10
-
-            RowLayout {
-              Layout.fillWidth: true
-              Label {
-                text: "AI PLAN QUOTAS"
-                monospace: true
-                size: 10
-                font.weight: Font.Bold
-                color: Theme.faint
-              }
-              Item { Layout.fillWidth: true }
-              IconButton {
-                size: 26
-                glyph: Theme.iRefresh
-                visible: !Usage.loading
-                onClicked: Usage.refresh()
-              }
-            }
-
-            Flickable {
-              Layout.fillWidth: true
-              Layout.fillHeight: true
-              contentHeight: aiCol.implicitHeight
-              clip: true
-              boundsBehavior: Flickable.StopAtBounds
-
-              ColumnLayout {
-                id: aiCol
-                width: parent.width
-                spacing: 8
-
-                Repeater {
-                  model: Usage.entries
-
-                  Rectangle {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    implicitHeight: usageCol.implicitHeight + 20
-                    radius: Theme.radiusSmall
-                    color: Theme.card
-                    border.width: 1
-                    border.color: Theme.cardBorder
-
-                    ColumnLayout {
-                      id: usageCol
-                      anchors.fill: parent
-                      anchors.margins: 10
-                      spacing: 8
-
-                      RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        Label { text: modelData.display_name; font.weight: Font.DemiBold }
-                        Label { text: modelData.plan ?? ""; color: Theme.muted; size: Theme.fontSmall; Layout.fillWidth: true }
-                        Rectangle {
-                          visible: modelData.stale === true
-                          implicitWidth: staleLbl.implicitWidth + 10
-                          implicitHeight: 18
-                          radius: 6
-                          color: Theme.alpha(Theme.warn, 0.16)
-                          Label {
-                            id: staleLbl
-                            anchors.centerIn: parent
-                            monospace: true
-                            size: 9
-                            color: Theme.warn
-                            text: modelData.cached_at ? "cached · " + Ui.ago(modelData.cached_at) : "cached"
-                          }
-                        }
-                      }
-
-                      Label {
-                        Layout.fillWidth: true
-                        visible: modelData.status !== "ready" && !modelData.stale
-                        text: (modelData.error ?? modelData.status).split("\n")[0]
-                        color: Theme.danger
-                        size: Theme.fontSmall
-                        wrapMode: Text.Wrap
-                        maximumLineCount: 2
-                      }
-
-                      Repeater {
-                        model: (modelData.metrics ?? []).filter(m => m.reset_at)
-
-                        ColumnLayout {
-                          required property var modelData
-                          readonly property string winTag: Usage.windowLabel(modelData)
-                          Layout.fillWidth: true
-                          spacing: 3
-
-                          RowLayout {
-                            Layout.fillWidth: true
-                            Label {
-                              text: winTag ? modelData.label + " · " + winTag : modelData.label
-                              size: 12
-                              color: Theme.muted
-                              Layout.fillWidth: true
-                            }
-                            Label { text: modelData.value; size: 12; monospace: true }
-                          }
-                          Rectangle {
-                            Layout.fillWidth: true
-                            implicitHeight: 5
-                            radius: 3
-                            color: Theme.alpha(Theme.text, 0.1)
-                            Rectangle {
-                              width: parent.width * Math.min(1, modelData.percent / 100)
-                              height: parent.height
-                              radius: parent.radius
-                              color: Theme.level(modelData.percent)
-                            }
-                          }
-                          Label {
-                            Layout.fillWidth: true
-                            text: modelData.detail.split(" · ")[0]
-                            size: 10
-                            color: Theme.faint
-                          }
-                        }
-                      }
                     }
                   }
                 }

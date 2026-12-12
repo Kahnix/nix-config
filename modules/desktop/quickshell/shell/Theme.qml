@@ -75,7 +75,6 @@ Singleton {
   readonly property string iClose: g(0xF0156)
   readonly property string iTrash: g(0xF0A79)
   readonly property string iRefresh: g(0xF0450)
-  readonly property string iRobot: g(0xF06A9)
   readonly property string iMusic: g(0xF075A)
   readonly property string iApps: g(0xF003B)
   readonly property string iWifi: g(0xF05A9)

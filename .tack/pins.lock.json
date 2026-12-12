@@ -1,7 +1,5 @@
 {
   "$declared": {
-    "ai-usagebar": "github:akitaonrails/ai-usagebar",
-    "ai-usagebar-darwin": "https://github.com/akitaonrails/ai-usagebar/releases/download/{tag}/ai-usagebar-macos-aarch64.tar.gz",
     "antigravity-nix": "github:jacopone/antigravity-nix",
     "berkeley-mono-nerd": "git+ssh://git@github.com/Kahnix/berkeley-mono-nerd",
     "cachyos-settings-nix": "github:Daaboulex/cachyos-settings-nix",
@@ -22,23 +20,6 @@
     "stylix": "github:nix-community/stylix",
     "supabase-skills": "github:supabase/agent-skills",
     "taste-skill": "github:Leonxlnx/taste-skill"
-  },
-  "ai-usagebar": {
-    "type": "github",
-    "owner": "akitaonrails",
-    "repo": "ai-usagebar",
-    "rev": "e82938a9fad08ae75c7e70ce3a0959303164b7a1",
-    "narHash": "sha256-c0RiqX/ko5ErI+SNW7qBcQG+sv6F0CtJ9qEXn8DbeMQ=",
-    "lastModified": 1796937557,
-    "public": true
-  },
-  "ai-usagebar-darwin": {
-    "type": "fixed",
-    "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.58.0/ai-usagebar-macos-aarch64.tar.gz",
-    "sha256": "sha256-MMczLW3aINKn+gUADhdyC4mOOOAOGPr++VHoD6u36O8=",
-    "unpack": "file",
-    "tag": "v1.58.0",
-    "version": "1.58.0"
   },
   "antigravity-nix": {
     "type": "github",

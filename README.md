@@ -140,13 +140,12 @@ Compositor settings are in `modules/desktop/hyprland/hyprland.nix` and binds in
   occupied one showing its windows' icons (red when one is urgent), then the
   focused window. Centre: clock. Right: now playing (spinning cover, cava
   spectrum while playing), CPU/RAM/GPU load (click for Mission Center), and
-  status: recording timer, keep-awake, AI quota rings, tray, volume (scroll to
+  status: recording timer, keep-awake, tray, volume (scroll to
   change, right-click for pavucontrol), notifications and power. Below 2400 px
   wide (Sunshine's 1680×1050 mode) it drops the title, track name and load.
 - **Control center** (`ControlCenter.qml`): do not disturb, keep awake
   (idle inhibitor), screen recording, Bluetooth; output and mic volume; now
-  playing; per-window AI quotas from `ai-usagebar usage --json`; notification
-  history.
+  playing; notification history.
 - **Launcher** (`Launcher.qml`): apps ranked by match and launch count, and the
   cliphist clipboard history. Apps start through `uwsm app`, so they live in
   their own scopes and survive shell restarts.
