@@ -26,7 +26,25 @@ in
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
+      settings = {
+        General.FastConnectable = true;
+        # Override BLE HID peripheral defaults (e.g. Razer DA V2 X advertises
+        # MaxInterval=9 / Latency=20, skipping up to 225 ms when idle). Units
+        # are 1.25 ms, so 6 = 7.5 ms (~133 Hz) with zero skipped intervals.
+        LE = {
+          MinConnectionInterval = 6;
+          MaxConnectionInterval = 7;
+          ConnectionLatency = 0;
+          ConnectionSupervisionTimeout = 500;
+        };
+      };
     };
+
+    # Keep USB Bluetooth dongles (e.g. TP-Link RTL8761BU) from autosuspending
+    # after 2 s idle, which adds wake latency on small mouse movements.
+    boot.extraModprobeConfig = ''
+      options btusb enable_autosuspend=0
+    '';
 
     # nixpkgs defaults EDITOR to `nano` with lib.mkDefault; a plain assignment
     # wins. This is what yazi's built-in `edit` opener runs ("${EDITOR:-vi} %s",

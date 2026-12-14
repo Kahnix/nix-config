@@ -12,5 +12,11 @@
     {
       environment.systemPackages = [ pkgs.winvm ];
       users.users.${config.my.user}.extraGroups = [ "kvm" ];
+      # Allow unprivileged QEMU (`winvm usb attach`) to pass through Razer
+      # peripherals (including bootloader/DFU PIDs) and the TP-Link BT dongle.
+      services.udev.extraRules = ''
+        SUBSYSTEM=="usb", ATTR{idVendor}=="1532", TAG+="uaccess"
+        SUBSYSTEM=="usb", ATTR{idVendor}=="37ad", ATTR{idProduct}=="0600", TAG+="uaccess"
+      '';
     };
 }

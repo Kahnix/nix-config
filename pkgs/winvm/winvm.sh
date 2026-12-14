@@ -74,6 +74,7 @@ Usage:
   winvm prepare                           vector: rustup/pnpm install/cargo fetch + LFS
   winvm build [local|dev|test|prod]       vector: build vector-client (default: local)
   winvm rdp                               open an RDP session to the guest desktop
+  winvm usb [list | attach <vid:pid> | detach <vid:pid>]  hot-plug USB devices
   winvm help                              this text
 
 exec/gui/prepare/build use the synced folder containing $PWD (or the only one);
@@ -880,6 +881,33 @@ EOF
   fi
 }
 
+cmd_usb() {
+  local sub=${1:-list} spec vid pid devid out
+  require_vm
+  case "$sub" in
+    list)
+      printf 'info usb\n' | socat -t 1 - "UNIX-CONNECT:$S/monitor.sock"
+      ;;
+    attach | detach)
+      spec=${2:-}
+      [[ "$spec" =~ ^([0-9a-fA-F]{4}):([0-9a-fA-F]{4})$ ]] || die "usage: winvm usb $sub <vid:pid> (e.g. 1532:009c)"
+      vid=${BASH_REMATCH[1],,}
+      pid=${BASH_REMATCH[2],,}
+      devid="usb-${vid}-${pid}"
+      if [ "$sub" = attach ]; then
+        out=$(printf 'device_add usb-host,vendorid=0x%s,productid=0x%s,id=%s\n' "$vid" "$pid" "$devid" \
+          | socat -t 1 - "UNIX-CONNECT:$S/monitor.sock")
+      else
+        out=$(printf 'device_del %s\n' "$devid" | socat -t 1 - "UNIX-CONNECT:$S/monitor.sock")
+      fi
+      printf '%s\n' "$out"
+      ;;
+    *)
+      die "usage: winvm usb [list | attach <vid:pid> | detach <vid:pid>]"
+      ;;
+  esac
+}
+
 # ---------- dispatch ----------
 
 cmd=${1:-help}
@@ -901,6 +929,7 @@ case "$cmd" in
   prepare) cmd_prepare ;;
   build) cmd_build "$@" ;;
   rdp) cmd_rdp ;;
+  usb) cmd_usb "$@" ;;
   *)
     usage >&2
     die "unknown command: $cmd"
