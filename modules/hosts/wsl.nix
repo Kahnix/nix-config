@@ -29,12 +29,13 @@ in
         interop.includePath = true;
       };
 
-      # Key-only, single-user SSH on top of the shared ssh module.
+      # Key-only, single-user SSH on top of the shared ssh module. Restrict
+      # port 22 to my own tailnet devices, like the desktop host.
       services.openssh.settings = {
-        PasswordAuthentication = false;
         AllowUsers = [ config.my.user ];
         MaxAuthTries = 3;
       };
+      my.tailscale.ownDevicesOnly.allowedTCPPorts = [ 22 ];
 
       home-manager.users.${config.my.user}.programs.fish.shellAliases.rebuild = "nh os switch -H wsl";
 

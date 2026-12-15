@@ -33,9 +33,11 @@
           extraEnv.LD_PRELOAD = "${pkgs.steam-voicechat-fix}/lib/libsteam_voicechat_fix.so";
         };
 
-        dedicatedServer.openFirewall = true;
-        localNetworkGameTransfers.openFirewall = true;
-        remotePlay.openFirewall = true;
+        # Keep every Steam listener off the LAN. Tailnet access is opened
+        # explicitly below (see the tailscale module).
+        dedicatedServer.openFirewall = false;
+        localNetworkGameTransfers.openFirewall = false;
+        remotePlay.openFirewall = false;
         extraCompatPackages = [
           pkgs.proton-ge-bin
           pkgs.proton-cachyos-bin
@@ -60,8 +62,9 @@
 
       # STALKER GAMMA co-op (xrRazom) hosted by IP instead of Steam ID: its
       # GameNetworkingSockets listener (xrr_host_lan_port, UDP 27015), reachable
-      # by friends over Tailscale only.
-      networking.firewall.interfaces.tailscale0.allowedUDPPorts = [ 27015 ];
+      # by friends over Tailscale only. Explicit exception to the own-devices
+      # filter: shared tailnet peers must be able to reach it.
+      my.tailscale.anyTailnetPeer.allowedUDPPorts = [ 27015 ];
 
       # GPU overclock/fan control. `settings` is deliberately left empty: the NixOS
       # module then leaves /etc/lact/config.yaml owned by lactd, so offsets can be

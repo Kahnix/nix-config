@@ -50,7 +50,6 @@ in
       networking = {
         hostName = "nixos";
         networkmanager.enable = true;
-        firewall.interfaces.enp7s0.allowedUDPPorts = [ 49152 ];
       };
 
       # SSH from my own tailnet devices only.

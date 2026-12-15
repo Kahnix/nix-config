@@ -73,7 +73,9 @@ in
   flake.modules.nixos.notes-sync = {
     home-manager.sharedModules = [ homeModules.notes-sync ];
 
-    networking.firewall.interfaces.tailscale0 = {
+    # Syncthing peers are my own devices only, so route 22000 through the
+    # ownDevicesOnly filter instead of opening it to every tailnet peer.
+    my.tailscale.ownDevicesOnly = {
       allowedTCPPorts = [ port ];
       allowedUDPPorts = [ port ];
     };
