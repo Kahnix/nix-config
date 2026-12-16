@@ -76,6 +76,14 @@ in
           # Nightly follows Neovim master (currently 0.13-dev); config lives in
           # ~/.config/nvim (own repo), not managed here.
           inputs.neovim-nightly.packages.${system}.default
+          # Linters, formatters, and debuggers expected on PATH by Neovim or CLI
+          # workflows (not managed by Mason's ensure_installed).
+          golangci-lint
+          delve
+          oxlint
+          oxfmt
+          ruff
+          taplo
           typescript
           typescript-language-server
           vscode-langservers-extracted
@@ -87,10 +95,7 @@ in
           delta
           devenv
           nixfmt
-          hydra
-          nix
-          run
-          nixpkgs # timg-check
+          hydra-check
           nix-index
           nix-init
           nix-inspect
@@ -111,7 +116,22 @@ in
           inputs.llm-agents.packages.${system}.opencode
           inputs.antigravity-nix.packages.${system}.google-antigravity-cli
         ])
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.gcc ];
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+          with pkgs;
+          [
+            gcc
+            # Clipboard utilities for CLI tools (e.g. agy): wl-clipboard on
+            # Wayland and xclip as X11/Xwayland fallback when WAYLAND_DISPLAY
+            # is unset (such as shells started remotely or before Hyprland).
+            wl-clipboard
+            xclip
+          ]
+        );
+
+      config.home.sessionVariables = {
+        EDITOR = "nvim";
+        VISUAL = "nvim";
+      };
 
       # Stylix supplies gui.theme; lazygit reads this same config.
       config.programs.lazygit = {

@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.shell =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       programs.git = {
         enable = true;
@@ -16,6 +16,25 @@
         enable = true;
         interactiveShellInit = ''
           set -g fish_greeting
+        ''
+        + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+          # Shells spawned by herdr-core (remotely or before Hyprland starts)
+          # miss WAYLAND_DISPLAY/DISPLAY, which breaks clipboard tools like
+          # wl-paste in agy. Pull them lazily from systemd's user environment.
+          function __sync_graphical_env --on-event fish_preexec
+            test -n "$WAYLAND_DISPLAY" -o -n "$SSH_CONNECTION"; and return
+            for kv in (systemctl --user show-environment 2>/dev/null)
+              switch $kv
+                case 'WAYLAND_DISPLAY=*'
+                  set -l val (string replace 'WAYLAND_DISPLAY=' "" -- $kv)
+                  test -n "$val"; and set -gx WAYLAND_DISPLAY $val
+                case 'DISPLAY=*'
+                  set -l val (string replace 'DISPLAY=' "" -- $kv)
+                  test -z "$DISPLAY" -a -n "$val"; and set -gx DISPLAY $val
+              end
+            end
+          end
+          __sync_graphical_env
         '';
 
         # Each host adds a `rebuild` alias for its own configuration.
@@ -119,13 +138,13 @@
           # text/* and code types to the `edit` opener). Spelled out rather than
           # relying on $EDITOR: GUI sessions inherit their environment at login, so
           # a session started before EDITOR changed keeps the old value for every
-          # spawn. `block = true` hands the terminal to hx and returns to yazi
+          # spawn. `block = true` hands the terminal to nvim and returns to yazi
           # on quit.
           opener.edit = [
             {
-              run = "hx %s";
+              run = "nvim %s";
               block = true;
-              desc = "Helix";
+              desc = "Neovim";
             }
           ];
         };

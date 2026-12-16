@@ -62,6 +62,9 @@ in
         // pack "${inputs.pytholic-skills}" [
           "guided-implementation"
         ]
+        // pack ./pi-stage/skills [
+          "stage"
+        ]
         // {
           # The repo keeps this skill at a different path than its name.
           ".agents/skills/design-taste-frontend" = {
