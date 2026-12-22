@@ -134,6 +134,12 @@ in
     motd = null;
     sessionVariables = {
       LANG = "en_US.UTF-8";
+      # Nix-on-Droid's login-inner does not export SHELL; without it, fish and
+      # herdr inherit an unset $SHELL and herdr panes fall back to /bin/sh.
+      SHELL = "${pkgs.bashInteractive}/bin/bash";
+      # Keep `go` on the Nix-provided toolchain; auto-downloaded upstream Go
+      # toolchains SIGSEGV under Nix-on-Droid's proot.
+      GOTOOLCHAIN = "local";
     };
   };
 

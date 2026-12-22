@@ -28,6 +28,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Used as a non-flake source so pi builds with droid's glibc-2.40 nodejs
+    # instead of pulling llm-agents' own nixpkgs (glibc >= 2.42 breaks proot PTYs).
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      flake = false;
+    };
+
     ponytail = {
       url = "github:DietrichGebert/ponytail";
       flake = false;

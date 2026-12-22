@@ -18,6 +18,8 @@ let
       }) names
     );
 
+  repoRoot = "${config.home.homeDirectory}/nix-config";
+
   herdr = pkgs.stdenvNoCC.mkDerivation {
     pname = "herdr";
     version = "0.9.5";
@@ -31,12 +33,46 @@ let
     '';
   };
 
+  # Static musl release binary so PTY allocation avoids glibc >= 2.42 under proot.
+  herdr-core = pkgs.stdenvNoCC.mkDerivation {
+    pname = "herdr-core";
+    version = "0.1.23";
+    src = pkgs.fetchurl {
+      url = "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-aarch64.tar.gz";
+      sha256 = "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d";
+    };
+    sourceRoot = ".";
+    installPhase = ''
+      install -Dm755 herdr-core "$out/bin/herdr-core"
+      ln -s herdr-core "$out/bin/hc"
+    '';
+  };
+
+  # Prebuilt aarch64 release patched against droid's glibc 2.40 (max symbol GLIBC_2.39).
+  tack = pkgs.stdenvNoCC.mkDerivation {
+    pname = "tack";
+    version = "2.0.0";
+    src = pkgs.fetchurl {
+      url = "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-arm64";
+      sha256 = "8ff697dad2faacf151a6184b99c4f07df6c0e39866b10661b70fa3efb9f1d1b8";
+    };
+    dontUnpack = true;
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [
+      pkgs.stdenv.cc.cc.lib
+      pkgs.zstd
+    ];
+    installPhase = ''
+      install -Dm755 "$src" "$out/bin/tack"
+    '';
+  };
+
   antigravity-cli = pkgs.stdenvNoCC.mkDerivation {
     pname = "antigravity-cli";
-    version = "1.5.21";
+    version = "1.5.31";
     src = pkgs.fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.21-5949881047711744/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha512-H2844tSBYYAHbpKhlDvsgC3QYDEdZlxHcB/MnOESvaooKqgvO1sH/KVvzjW8Br47Wy/C2rwXurOKyqA1gdsMhg==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-arm/cli_linux_arm64.tar.gz";
+      sha512 = "1d9356f01104f43ad851009ad0afd28edf909fe8e3d217469714841a44e38f788617468fa46990b95a53d3e56b7fe3602b76dc8781364215ddd6d498cd1527b9";
     };
     sourceRoot = ".";
     nativeBuildInputs = [ pkgs.autoPatchelfHook ];
@@ -45,6 +81,63 @@ let
     installPhase = ''
       install -Dm755 antigravity "$out/bin/agy"
     '';
+  };
+
+  # Built in Node mode against droid's glibc-2.40 nodejs so PTYs work under proot,
+  # keeping node_modules unpruned for Pi extensions (matches modules/home/pi.nix).
+  pi =
+    (pkgs.callPackage "${inputs.llm-agents}/packages/pi/package.nix" {
+      useBun = false;
+      bun = null;
+      formatelf = null;
+      libxcb = null;
+      rcodesign = null;
+      mkUpdater = _: null;
+      versionCheckHomeHook = null;
+      # nixos-25.11's prefetch-npm-deps-0.1.0 hashes the cache differently from
+      # nixos-unstable's prefetch-npm-deps used by llm-agents.
+      buildNpmPackage =
+        args:
+        pkgs.buildNpmPackage (
+          args
+          // {
+            npmDepsHash = "sha256-UNTC9EvclHZuMQ6pehqukeXWf1eCq2nfnHJPA/QVjdo=";
+          }
+        );
+    }).overrideAttrs
+      (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+        dontNpmPrune = true;
+        doInstallCheck = false;
+      });
+
+  piSettings = {
+    theme = "noctalia";
+    defaultProvider = "google-ai-ultra";
+    defaultModel = "gemini-4-neon";
+    hideThinkingBlock = false;
+    enableSkillCommands = true;
+
+    packages = [
+      "./packages/pi-stage"
+      "npm:pi-browser-harness"
+      "npm:context-mode"
+      "npm:@tintinweb/pi-subagents"
+      "npm:pi-lens"
+      {
+        source = "npm:typescript";
+        extensions = [ ];
+        skills = [ ];
+        prompts = [ ];
+        themes = [ ];
+      }
+      "npm:@juicesharp/rpiv-ask-user-question"
+      "npm:@tintinweb/pi-tasks"
+      "npm:@pi-vault/pi-usage"
+      "npm:pi-web-access"
+      "npm:@narumitw/pi-btw"
+      "npm:@narumitw/pi-worktree"
+    ];
   };
 
   aiSkillsSync = pkgs.writeShellApplication {
@@ -96,8 +189,13 @@ in
 
   home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
 
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
+
   home.packages = with pkgs; [
-    # Core CLI & multiplexer
+    # Core CLI & multiplexers
     tree-sitter
     git-lfs
     btop
@@ -109,11 +207,14 @@ in
     unzip
     tree
     just
+    gnumake
     httpie
     xh
     yq
     delta
     herdr
+    herdr-core
+    tack
     neovim
 
     # Nix & appsec CLI
@@ -125,17 +226,30 @@ in
     nuclei
     ffuf
 
-    # Languages & runtimes (native nixpkgs Rust works in proot without nix-ld)
+    # Languages, LSPs, formatters & linters (provided natively so Neovim doesn't rely on Mason)
     nodejs
     pnpm
     typescript
     typescript-language-server
+    vtsls
     vscode-langservers-extracted
     yaml-language-server
     tailwindcss-language-server
     lua-language-server
+    stylua
+    clang-tools
     go
+    gopls
+    gotools
+    gofumpt
+    golangci-lint
+    delve
     python3
+    ruff
+    taplo
+    oxlint
+    prettier
+    markdownlint-cli
     rustc
     cargo
     rustfmt
@@ -148,10 +262,12 @@ in
     antigravity-cli
     claude-code
     opencode
+    pi
     aiSkillsSync
   ];
 
-  # Shared AI skills synced into ~/.claude/skills and ~/.gemini/config/skills.
+  # Shared AI skills synced into ~/.claude/skills and ~/.gemini/config/skills,
+  # plus Pi settings and mutable symlinks shared with modules/home/.
   home.file =
     pack "${inputs.ponytail}/skills" [
       "ponytail"
@@ -177,6 +293,35 @@ in
     // {
       ".agents/skills/design-taste-frontend" = {
         source = "${inputs.taste-skill}/skills/taste-skill";
+        force = true;
+      };
+      ".agents/skills/polya-coach" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/skills/polya-coach";
+        force = true;
+      };
+      ".agents/skills/rex" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/skills/rex";
+        force = true;
+      };
+      ".agents/skills/stage" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/pi-stage/skills/stage";
+        force = true;
+      };
+
+      ".pi/agent/settings.json" = {
+        text = builtins.toJSON piSettings;
+        force = true;
+      };
+      ".pi/agent/extensions/pi-footer.json" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/pi-footer.json";
+        force = true;
+      };
+      ".pi-lens/config.json" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/pi-lens.json";
+        force = true;
+      };
+      ".pi/agent/packages/pi-stage" = {
+        source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/home/pi-stage";
         force = true;
       };
     };
@@ -292,9 +437,9 @@ in
       };
       opener.edit = [
         {
-          run = "hx %s";
+          run = "nvim %s";
           block = true;
-          desc = "Helix";
+          desc = "Neovim";
         }
       ];
     };
@@ -303,135 +448,5 @@ in
   programs.rex = {
     enable = true;
     sshGuard = false;
-  };
-
-  programs.helix = {
-    enable = true;
-    defaultEditor = true;
-
-    extraPackages = with pkgs; [
-      gopls
-      golangci-lint
-      golangci-lint-langserver
-      oxlint
-      prettier
-      ruff
-      taplo
-      markdown-oxide
-      delve
-    ];
-
-    settings = {
-      theme = "gruvbox-paper";
-      editor = {
-        scrolloff = 10;
-        cursorline = true;
-        bufferline = "multiple";
-        color-modes = true;
-        indent-guides.render = true;
-        soft-wrap.enable = true;
-        line-number = "relative";
-        whitespace = {
-          render = {
-            tab = "all";
-            space = "none";
-          };
-          characters.tab = "→";
-        };
-        file-picker.hidden = true;
-        lsp.display-progress-messages = true;
-        cursor-shape.insert = "bar";
-      };
-      keys.normal.C-e = [
-        ":sh rm -f /tmp/hx-yazi-chooser"
-        ":insert-output yazi %{buffer_name} --chooser-file=/tmp/hx-yazi-chooser"
-        ":insert-output printf '\\033[?1049h\\033[?2004h' > /dev/tty"
-        ":open %sh{cat /tmp/hx-yazi-chooser}"
-        ":redraw"
-      ];
-    };
-
-    themes.gruvbox-paper = builtins.fromTOML (builtins.readFile ./gruvbox-paper.toml);
-
-    languages = {
-      language-server = {
-        nixd = {
-          args = [ "--semantic-tokens=true" ];
-          config.nixd =
-            let
-              flake = ''(builtins.getFlake "${config.home.homeDirectory}/nix-config/droid")'';
-              system = "${flake}.nixOnDroidConfigurations.magic-v2";
-            in
-            {
-              formatting.command = [ "nixfmt" ];
-              nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-              options = {
-                nix-on-droid.expr = "${system}.options";
-                home-manager.expr = "${system}.options.home-manager.config.type.getSubOptions [ ]";
-              };
-            };
-        };
-        vscode-json-language-server.config.json = {
-          validate.enable = true;
-          schemas = [
-            {
-              fileMatch = [
-                "tsconfig.json"
-                "tsconfig.*.json"
-              ];
-              url = "https://json.schemastore.org/tsconfig.json";
-            }
-          ];
-        };
-        oxlint = {
-          command = "oxlint";
-          args = [ "--lsp" ];
-        };
-      };
-
-      language = [
-        {
-          name = "nix";
-          language-servers = [ "nixd" ];
-          auto-format = true;
-        }
-        {
-          name = "markdown";
-          language-servers = [ "markdown-oxide" ];
-        }
-        {
-          name = "python";
-          language-servers = [ "ruff" ];
-        }
-        {
-          name = "toml";
-          language-servers = [ "taplo" ];
-        }
-        {
-          name = "yaml";
-          language-servers = [ "yaml-language-server" ];
-        }
-        {
-          name = "html";
-          language-servers = [ "vscode-html-language-server" ];
-        }
-      ]
-      ++
-        map
-          (name: {
-            inherit name;
-            auto-format = true;
-            language-servers = [
-              "typescript-language-server"
-              "oxlint"
-            ];
-          })
-          [
-            "javascript"
-            "jsx"
-            "typescript"
-            "tsx"
-          ];
-    };
   };
 }

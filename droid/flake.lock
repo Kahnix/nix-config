@@ -69,6 +69,22 @@
         "type": "github"
       }
     },
+    "llm-agents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797914558,
+        "narHash": "sha256-GfnyDbRNTTvoq4JnLSy+d3jRMTDyklHALmmctLYRoto=",
+        "owner": "numtide",
+        "repo": "llm-agents.nix",
+        "rev": "e74d995463b46319bf3099c232e768a1316e562c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "llm-agents.nix",
+        "type": "github"
+      }
+    },
     "nix-formatter-pack": {
       "inputs": {
         "nixpkgs": [
@@ -264,6 +280,7 @@
         "cloudflare-skills": "cloudflare-skills",
         "home-manager": "home-manager",
         "janestreet-skills": "janestreet-skills",
+        "llm-agents": "llm-agents",
         "nix-on-droid": "nix-on-droid",
         "nixpkgs": "nixpkgs",
         "ponytail": "ponytail",
