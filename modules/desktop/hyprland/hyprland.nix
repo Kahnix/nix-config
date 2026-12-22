@@ -62,14 +62,19 @@ in
         # Key bindings are plain Lua, edited as a real file.
         extraLuaFiles.binds.content = ./binds.lua;
 
+        # Load nwg-displays' non-declarative monitor config if present.
+        extraConfig = ''
+          local xdg_config = os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. "/.config")
+          local monitors_lua = xdg_config .. "/hypr/monitors.lua"
+          local f = io.open(monitors_lua, "r")
+          if f then
+            f:close()
+            dofile(monitors_lua)
+          end
+        '';
+
         settings = {
           monitor = [
-            {
-              output = "HDMI-A-2";
-              mode = "3440x1440@99.982";
-              position = "0x0";
-              scale = 1;
-            }
             {
               output = "";
               mode = "preferred";
