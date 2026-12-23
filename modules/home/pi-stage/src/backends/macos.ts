@@ -23,9 +23,12 @@ export class MacOsBackend implements StageBackend {
   async targets(): Promise<TargetInfo[]> {
     const jxa = `
       ObjC.import("CoreGraphics");
-      const list = ObjC.deepUnwrap($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly, $.kCGNullWindowID));
+      // deepUnwrap of the CFArrayRef itself is not iterable on macOS 26 ("{} is not iterable"): cast it and read
+      // each window by index instead.
+      const raw = ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly, $.kCGNullWindowID));
       const out = [];
-      for (const w of list) {
+      for (let i = 0; i < Number(raw.count); i++) {
+        const w = ObjC.deepUnwrap(raw.objectAtIndex(i));
         if (w.kCGWindowLayer !== 0) continue;
         const b = w.kCGWindowBounds || {};
         if (!b.Width || !b.Height) continue;

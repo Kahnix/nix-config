@@ -85,6 +85,31 @@
           source = ./pi-stage;
           force = true;
         };
+        # Pi Roam's machine mcp.json: pi-stage as a stdio MCP server for sessions on this machine
+        # (macOS windows, or Hyprland on the Linux desktop). Rewrites pi-stage's tools as mcp__stage__*.
+        ".config/pi/mcp.json" = {
+          text = builtins.toJSON {
+            mcpServers.stage = {
+              command = "${config.home.profileDirectory}/bin/node";
+              args = [ "${config.home.homeDirectory}/.pi/agent/packages/pi-stage/src/mcp.ts" ];
+              cwd = "${config.home.homeDirectory}/.pi/agent/packages/pi-stage";
+              description = "pi-stage: background computer use (macOS windows, Hyprland, QEMU/winvm)";
+            };
+          };
+          force = true;
+        };
+        # Pi Roam's Browser plugin (local.browser): which Chromium to drive. It only searches Linux /usr/bin paths
+        # and ~/.cache/ms-playwright on its own, so name the desktop Chrome here.
+        ".config/pi/server/default/local.browser.json" = {
+          text = builtins.toJSON {
+            executable =
+              if pkgs.stdenv.hostPlatform.isDarwin then
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+              else
+                "${config.home.profileDirectory}/bin/google-chrome";
+          };
+          force = true;
+        };
       };
     };
 }
