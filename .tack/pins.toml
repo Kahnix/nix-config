@@ -68,6 +68,11 @@ group = "ai"
 url = "github:jacopone/antigravity-nix"
 group = "ai"
 
+# Pi Roam server and CLI (package + optional Linux Home Manager service).
+[inputs.pi-roam]
+url = "github:AodhanHayter/pi-roam-nix"
+group = "ai"
+
 # --- AI agent skills (shared by Zed, OpenCode, Claude Code, Antigravity, Pi) ---
 
 [inputs.ponytail]

@@ -6,6 +6,7 @@ let
     base
     dev
     shell
+    pi-roam
   ];
 
   homeManagerSettings = user: {
