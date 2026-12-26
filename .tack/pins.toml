@@ -117,10 +117,6 @@ url = "github:Daaboulex/cachyos-settings-nix"
 url = "git+ssh://git@github.com/Kahnix/berkeley-mono-nerd"
 type = "fetch"
 
-# Official Jagex Launcher (Linux beta); own package, Kahnix/jagex-launcher-nix.
-[inputs.jagex-launcher]
-url = "github:Kahnix/jagex-launcher-nix"
-
 # Rex terminal multiplexer server/CLI (prebuilt release binaries).
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"

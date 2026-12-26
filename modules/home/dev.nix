@@ -113,6 +113,7 @@ in
           claude-code
           # Track latest upstream opencode (2.5.1+ for Google AI Ultra login)
           # via numtide/llm-agents.nix + cache.numtide.com instead of nixpkgs.
+          inputs.llm-agents.packages.${system}.mistral-vibe
           inputs.llm-agents.packages.${system}.opencode
           inputs.antigravity-nix.packages.${system}.google-antigravity-cli
         ])
