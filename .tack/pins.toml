@@ -126,3 +126,19 @@ url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
 [inputs.neovim-nightly]
 url = "github:nix-community/neovim-nightly-overlay"
 exclude_follow = ["nixpkgs"]
+
+[inputs.vibe-desktop-darwin]
+url = "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-{version}-arm64-mac.zip"
+type = "fixed"
+unpack = "file"
+tag = "vibe-{version}-arm64-mac.zip"
+tags_from = "https://storage.googleapis.com/mistralai-ci-desktop-app/latest-mac.yml"
+group = "ai"
+
+[inputs.vibe-desktop-linux]
+url = "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-{version}-x86_64-linux.AppImage"
+type = "fixed"
+unpack = "file"
+tag = "vibe-{version}-x86_64-linux.AppImage"
+tags_from = "https://storage.googleapis.com/mistralai-ci-desktop-app/latest-linux.yml"
+group = "ai"

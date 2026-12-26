@@ -21,7 +21,9 @@
     "rex": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
     "stylix": "github:nix-community/stylix",
     "supabase-skills": "github:supabase/agent-skills",
-    "taste-skill": "github:Leonxlnx/taste-skill"
+    "taste-skill": "github:Leonxlnx/taste-skill",
+    "vibe-desktop-darwin": "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-{version}-arm64-mac.zip",
+    "vibe-desktop-linux": "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-{version}-x86_64-linux.AppImage"
   },
   "antigravity-nix": {
     "type": "github",
@@ -240,5 +242,21 @@
       "outHash": "sha256-Vbr2tYhC/a1MPv2hDrGbT7deisSgR0YganVehrwEVz4="
     },
     "public": true
+  },
+  "vibe-desktop-darwin": {
+    "type": "fixed",
+    "url": "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-1.14.0-arm64-mac.zip",
+    "sha256": "sha256-tZ0IaJhEjFxN3OjNQ3lHxWRbRCD0KXXN2sk+dDt2dH0=",
+    "unpack": "file",
+    "tag": "vibe-1.14.0-arm64-mac.zip",
+    "version": "1.14.0"
+  },
+  "vibe-desktop-linux": {
+    "type": "fixed",
+    "url": "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-1.14.0-x86_64-linux.AppImage",
+    "sha256": "sha256-0FEQ6MI7692gWpT1/+ajENnclYHzxGvI31FV6TAvKrU=",
+    "unpack": "file",
+    "tag": "vibe-1.14.0-x86_64-linux.AppImage",
+    "version": "1.14.0"
   }
 }

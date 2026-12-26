@@ -10,6 +10,7 @@ in
     "antigravity-cli"
     "antigravity"
     "antigravity-ide"
+    "vibe-desktop"
   ];
 
   # Desktop GUI developer tools (attached on NixOS desktop and macOS, not WSL).
@@ -21,6 +22,7 @@ in
     {
       home.packages = [
         inputs.llm-agents.packages.${system}.opencode2-desktop
+        pkgs.vibe-desktop
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
         with pkgs;
