@@ -133,6 +133,11 @@ in
             };
             cursor.warp_on_change_workspace = 1;
             dwindle.preserve_split = true;
+            # Keep a lone tiled window from stretching edge-to-edge on the ultrawide.
+            layout.single_window_aspect_ratio = [
+              16
+              9
+            ];
             misc = {
               disable_hyprland_logo = true;
               disable_splash_rendering = true;
