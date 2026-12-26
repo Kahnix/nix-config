@@ -20,34 +20,6 @@ let
 
   repoRoot = "${config.home.homeDirectory}/nix-config";
 
-  herdr = pkgs.stdenvNoCC.mkDerivation {
-    pname = "herdr";
-    version = "0.9.5";
-    src = pkgs.fetchurl {
-      url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-aarch64";
-      hash = "sha256-F9dTby2lCFlSNoDvJ53/ysjkojX05G/o2mwuxEFBiXw=";
-    };
-    dontUnpack = true;
-    installPhase = ''
-      install -Dm755 "$src" "$out/bin/herdr"
-    '';
-  };
-
-  # Static musl release binary so PTY allocation avoids glibc >= 2.42 under proot.
-  herdr-core = pkgs.stdenvNoCC.mkDerivation {
-    pname = "herdr-core";
-    version = "0.1.23";
-    src = pkgs.fetchurl {
-      url = "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-aarch64.tar.gz";
-      sha256 = "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d";
-    };
-    sourceRoot = ".";
-    installPhase = ''
-      install -Dm755 herdr-core "$out/bin/herdr-core"
-      ln -s herdr-core "$out/bin/hc"
-    '';
-  };
-
   # Prebuilt aarch64 release patched against droid's glibc 2.40 (max symbol GLIBC_2.39).
   tack = pkgs.stdenvNoCC.mkDerivation {
     pname = "tack";
@@ -147,7 +119,6 @@ let
       home="''${1:-$HOME}"
       root="$home/.agents/skills"
       targets=(
-        "$home/.claude/skills"
         "$home/.gemini/config/skills"
       )
 
@@ -212,8 +183,6 @@ in
     xh
     yq
     delta
-    herdr
-    herdr-core
     tack
     neovim
 
@@ -260,13 +229,11 @@ in
 
     # AI agents & skills helper
     antigravity-cli
-    claude-code
-    opencode
     pi
     aiSkillsSync
   ];
 
-  # Shared AI skills synced into ~/.claude/skills and ~/.gemini/config/skills,
+  # Shared AI skills synced into ~/.gemini/config/skills (Antigravity/agy),
   # plus Pi settings and mutable symlinks shared with modules/home/.
   home.file =
     pack "${inputs.ponytail}/skills" [

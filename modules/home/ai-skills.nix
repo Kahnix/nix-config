@@ -1,10 +1,9 @@
 { inputs, ... }:
 let
-  # One canonical root: ~/.agents/skills. Zed reads it directly and OpenCode
-  # reads it as a global compatibility path; ai-skills-sync.sh links the same
-  # tree into ~/.claude/skills and ~/.gemini/config/skills for Claude Code and
-  # Antigravity. Every skill is one direct child, `<name>/SKILL.md`, the
-  # layout all four tools understand.
+  # One canonical root: ~/.agents/skills. Zed reads it directly and
+  # ai-skills-sync.sh links the same tree into ~/.gemini/config/skills for
+  # Antigravity (agy). Every skill is one direct child, `<name>/SKILL.md`,
+  # the layout all of them understand.
   pack =
     skillsDir: names:
     builtins.listToAttrs (

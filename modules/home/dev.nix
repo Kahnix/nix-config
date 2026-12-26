@@ -1,12 +1,7 @@
-{ config, inputs, ... }:
-let
-  inherit (config) mkNixdConfig;
-in
+{ inputs, ... }:
 {
-  # claude-code ships under Anthropic's proprietary licence.
   unfreePackages = [
     "burpsuite"
-    "claude-code"
     "antigravity-cli"
     "antigravity"
     "antigravity-ide"
@@ -21,7 +16,6 @@ in
     in
     {
       home.packages = [
-        inputs.llm-agents.packages.${system}.opencode2-desktop
         pkgs.vibe-desktop
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
@@ -30,7 +24,8 @@ in
           # Linux FHS wrapper; macOS installs the burp-suite Homebrew cask.
           burpsuite
           remmina
-          herdr-desktop
+          # Native GUI client for the Rex server. Linux-only; macOS uses Rex.app.
+          inputs.rex-rune.packages.${system}.rex-rune
           # Antigravity app; nixpkgs' `antigravity` is only an alias for
           # antigravity-ide, so the desktop app comes from the flake.
           inputs.antigravity-nix.packages.${system}.google-antigravity
@@ -42,7 +37,6 @@ in
     {
       config,
       lib,
-      osConfig,
       pkgs,
       ...
     }:
@@ -108,15 +102,9 @@ in
           nix-tree
           leetcode-cli
           nvd
-          herdr
-          # hc: herdr-app's terminal core. Needed on every machine the desktop
-          # app reaches (hc machine add), not only where the app runs.
-          herdr-core
-          claude-code
-          # Track latest upstream opencode (2.5.1+ for Google AI Ultra login)
-          # via numtide/llm-agents.nix + cache.numtide.com instead of nixpkgs.
+          # Daily-updated AI coding agents via numtide/llm-agents.nix +
+          # cache.numtide.com (Pi lives in modules/home/pi.nix).
           inputs.llm-agents.packages.${system}.mistral-vibe
-          inputs.llm-agents.packages.${system}.opencode
           inputs.antigravity-nix.packages.${system}.google-antigravity-cli
         ])
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (

@@ -26,7 +26,7 @@ feature brings its Home Manager half along through `home-manager.sharedModules`.
   it uses plus host-only settings (hardware, locale, firewall interfaces).
 - `modules/system/`: shared system pieces (`nix`, `user`, `theme`, `ssh`, ...).
   `user` wires Home Manager and its shared `base`, `shell` and `dev` modules;
-  desktop hosts also attach `dev-gui` (VS Code, Zed, GUI dev tools).
+  desktop hosts also attach `dev-gui` (Zed and other GUI dev tools).
 - `modules/desktop/`, `modules/audio/`, `modules/hardware/`, `gaming.nix`,
   `streaming.nix`, `virtualisation.nix`: desktop host features.
 - `modules/home/`: Home Manager-only modules.
@@ -43,18 +43,18 @@ the flake can see them. `nix fmt` formats the tree with nixfmt.
 
 ## Editor
 
-Helix is `EDITOR`/`VISUAL`. Its `config.toml` and `languages.toml` are generated
-by Home Manager in `modules/home/dev.nix`, and Stylix supplies the theme. The
-same module installs the LSP/formatter toolchain that Helix, VS Code, and Zed share.
+Neovim is `EDITOR`/`VISUAL`; its config lives in `~/.config/nvim` (own repo),
+not here. `modules/home/dev.nix` sets the session variables and installs the
+LSP/formatter toolchain that Neovim and CLI workflows share.
 
-Zed is installed on graphical hosts as the unwrapped cache.nixos.org build and
-fetches its own language servers. Its settings and extensions live in
-`modules/home/zed.nix`, so NixOS and macOS render the same Zed setup.
+Zed is the GUI editor on graphical hosts (`dev-gui`), installed as the
+unwrapped cache.nixos.org build and fetching its own language servers. Its
+settings and extensions live in `modules/home/zed.nix`, so NixOS and macOS
+render the same Zed setup.
 
-Agent skills are shared by every agent: Zed and OpenCode read
-`~/.agents/skills` directly, and `ai-skills-sync` links the same tree into
-`~/.claude/skills` (Claude Code and OpenCode's `claude-agent`) and
-`~/.gemini/config/skills` (Antigravity), so all four see one set.
+Agent skills are shared by every agent: Zed reads `~/.agents/skills` directly,
+and `ai-skills-sync` links the same tree into `~/.gemini/config/skills`
+(Antigravity/agy); Pi reads its own copies under `~/.pi`.
 `modules/home/ai-skills.nix` pins Ponytail, Cloudflare, Supabase, Jane
 Street's socratic-tutor, and the Taste skill, and installs the skills vendored
 under `modules/home/skills/`. Update the packs with `tack update skills`; add a

@@ -1,13 +1,12 @@
-# Mirror the canonical skill tree into the directories that Claude Code and
-# Antigravity read. Zed and OpenCode read ~/.agents/skills directly, so they
-# need no links. Run by Home Manager after each switch, and available as
-# `ai-skills-sync` for skills added between rebuilds.
+# Mirror the canonical skill tree into the directory Antigravity (agy) reads.
+# Zed reads ~/.agents/skills directly, so it needs no links. Run by Home
+# Manager after each switch, and available as `ai-skills-sync` for skills
+# added between rebuilds.
 #
 # Usage: ai-skills-sync [home]
 home="${1:-$HOME}"
 root="$home/.agents/skills"
 targets=(
-  "$home/.claude/skills"
   "$home/.gemini/config/skills"
 )
 

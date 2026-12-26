@@ -49,16 +49,7 @@
             }
           ];
 
-          language_models.opencode.show_zen_models = false;
-
           agent_servers = {
-            opencode-v2 = {
-              type = "registry";
-              default_config_options = {
-                effort = "high";
-                model = "opencode-go/deepseek-v4.1-flash";
-              };
-            };
             antigravity-acp = {
               type = "registry";
               # The bundled Python/OpenSSL does not consult NixOS's certificate
@@ -93,30 +84,6 @@
             tool_permissions = {
               default = "allow";
               tools = { };
-            };
-            favorite_models = [
-              {
-                provider = "opencode";
-                model = "go/deepseek-v4.1-flash";
-                enable_thinking = true;
-                effort = "high";
-              }
-              {
-                provider = "opencode";
-                model = "go/gemini-4-argon";
-                enable_thinking = true;
-                effort = "high";
-              }
-            ];
-            default_model = {
-              effort = "high";
-              enable_thinking = true;
-              provider = "opencode";
-              model = "go/deepseek-v4.1-flash";
-            };
-            commit_message_model = {
-              provider = "opencode";
-              model = "";
             };
             model_parameters = [ ];
           };

@@ -66,8 +66,6 @@ let
       # Stylix derives this from opacity.terminal at normal priority, hence mkForce.
       home-manager.sharedModules = [
         { stylix.targets.helix.transparent = lib.mkForce true; }
-        # Let VS Code own workbench.colorTheme instead of Stylix resetting it on rebuild.
-        { stylix.targets.vscode.enable = false; }
       ];
     };
 in

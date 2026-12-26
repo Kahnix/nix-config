@@ -9,7 +9,6 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
-    "jagex-launcher": "github:Kahnix/jagex-launcher-nix",
     "janestreet-skills": "github:janestreet/agent_skills",
     "llm-agents": "github:numtide/llm-agents.nix",
     "neovim-nightly": "github:nix-community/neovim-nightly-overlay",
@@ -19,6 +18,7 @@
     "ponytail": "github:DietrichGebert/ponytail",
     "pytholic-skills": "github:pytholic/claude-skills",
     "rex": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
+    "rex-rune": "github:shuv1337/rex-rune",
     "stylix": "github:nix-community/stylix",
     "supabase-skills": "github:supabase/agent-skills",
     "taste-skill": "github:Leonxlnx/taste-skill",
@@ -107,15 +107,6 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
-    "public": true
-  },
-  "jagex-launcher": {
-    "type": "github",
-    "owner": "Kahnix",
-    "repo": "jagex-launcher-nix",
-    "rev": "3267d119a39ba9ee7d30522b145d45fab16ecc78",
-    "narHash": "sha256-lJ1i2453xw3pyr04nHZYGZMTNvS5r5Nggp5ootqAE4U=",
-    "lastModified": 1792490569,
     "public": true
   },
   "janestreet-skills": {
@@ -207,6 +198,15 @@
     "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.4.tar.gz",
     "narHash": "sha256-mJdTPiEArASip9q7YkH3/cNtzQUdn/zAWI/bGW0VjRg=",
     "lastModified": 1798066969
+  },
+  "rex-rune": {
+    "type": "github",
+    "owner": "shuv1337",
+    "repo": "rex-rune",
+    "rev": "a44db8e9b59ce5968d441b4bdb237072507f92a5",
+    "narHash": "sha256-7FOQWUC00/dWdmBV1vtbDGH5Tsv9GC3Gp7jEQWJWpxQ=",
+    "lastModified": 1798256548,
+    "public": true
   },
   "stylix": {
     "type": "github",

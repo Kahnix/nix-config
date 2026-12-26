@@ -40,8 +40,8 @@ in
         };
         programs.fish.enable = true;
 
-        # Login shell stays bash so tools that pipe POSIX scripts into it (VS Code
-        # Remote-SSH, scp, rsync) work; interactive bash hands over to fish.
+        # Login shell stays bash so tools that pipe POSIX scripts into it
+        # (scp, rsync, ...) work; interactive bash hands over to fish.
         programs.bash.interactiveShellInit = ''
           if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]; then
             shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""

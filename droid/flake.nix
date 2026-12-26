@@ -69,12 +69,9 @@
       ...
     }@inputs:
     let
-      unfreePackages = [ "claude-code" ];
-
       magic-v2 = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs {
           system = "aarch64-linux";
-          config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) unfreePackages;
           overlays = [ nix-on-droid.overlays.default ];
         };
         home-manager-path = home-manager.outPath;

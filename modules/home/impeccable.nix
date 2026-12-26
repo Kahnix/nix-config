@@ -47,11 +47,10 @@
       };
 
       skill = pkgs.runCommand "impeccable-skill-${version}" { } ''
-        mkdir -p $out/.agents/skills $out/.pi/skills $out/.pi/extensions $out/.claude/agents
+        mkdir -p $out/.agents/skills $out/.pi/skills $out/.pi/extensions
         cp -r ${bundle}/.agents/skills/impeccable $out/.agents/skills/
         cp -r ${bundle}/.pi/skills/impeccable $out/.pi/skills/
         cp -r ${bundle}/.pi/extensions/impeccable-design-hook $out/.pi/extensions/
-        cp -r ${bundle}/.claude/agents/. $out/.claude/agents/
         chmod -R u+w $out
         for dir in .agents/skills/impeccable .pi/skills/impeccable; do
           install -Dm755 ${engine} "$out/$dir/scripts/bin/${engineInfo.dir}/impeccable"
@@ -60,9 +59,9 @@
     in
     {
       home.file = {
-        # Canonical skill tree; ai-skills-sync links it into ~/.claude/skills
-        # and ~/.gemini/config/skills, and Pi, Codex, Zed and OpenCode read it
-        # directly.
+        # Canonical skill tree; ai-skills-sync links it into
+        # ~/.gemini/config/skills (Antigravity/agy) and Zed reads
+        # ~/.agents/skills directly.
         ".agents/skills/impeccable" = {
           source = "${skill}/.agents/skills/impeccable";
           force = true;
@@ -76,27 +75,6 @@
         };
         ".pi/agent/extensions/impeccable-design-hook" = {
           source = "${skill}/.pi/extensions/impeccable-design-hook";
-          force = true;
-        };
-        # Claude Code subagents used by critique and audit.
-        ".claude/agents/impeccable-asset-producer.md" = {
-          source = "${skill}/.claude/agents/impeccable-asset-producer.md";
-          force = true;
-        };
-        ".claude/agents/impeccable-documenter.md" = {
-          source = "${skill}/.claude/agents/impeccable-documenter.md";
-          force = true;
-        };
-        ".claude/agents/impeccable-finish-reviewer.md" = {
-          source = "${skill}/.claude/agents/impeccable-finish-reviewer.md";
-          force = true;
-        };
-        ".claude/agents/impeccable-manual-edit-applier.md" = {
-          source = "${skill}/.claude/agents/impeccable-manual-edit-applier.md";
-          force = true;
-        };
-        ".claude/agents/impeccable-motion-reviewer.md" = {
-          source = "${skill}/.claude/agents/impeccable-motion-reviewer.md";
           force = true;
         };
       };

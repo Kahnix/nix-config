@@ -26,7 +26,9 @@ let
         # cache.nixos.org is the NixOS default; nix-community covers that org's
         # flake outputs; nyx-cache carries the CachyOS kernels from
         # chaotic-cx/nyx (see modules/hardware/kernel.nix); cache.numtide.com
-        # serves daily prebuilt AI coding agents from numtide/llm-agents.nix.
+        # serves daily prebuilt AI coding agents from numtide/llm-agents.nix;
+        # rex-rune.cachix.org serves the prebuilt Rex-Rune GUI (its input keeps
+        # its own nixpkgs pin so store paths match, see .tack/pins.toml).
         # The third-party attic cache that used to be listed here
         # (attic.xuyh0120.win/lantian) is down after a server compromise
         # (xddxdd/nix-cachyos-kernel#110),
@@ -35,11 +37,13 @@ let
           "https://nix-community.cachix.org"
           "https://nyx-cache.chaotic.cx/"
           "https://cache.numtide.com"
+          "https://rex-rune.cachix.org"
         ];
         extra-trusted-public-keys = [
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+          "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
         ];
         # 16 cores but 15 GB of RAM: 16 concurrent heavy builds (zed's Rust
         # workspace, Qt apps) spend their time in swap.

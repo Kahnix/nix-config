@@ -73,7 +73,7 @@ group = "ai"
 url = "github:AodhanHayter/pi-roam-nix"
 group = "ai"
 
-# --- AI agent skills (shared by Zed, OpenCode, Claude Code, Antigravity, Pi) ---
+# --- AI agent skills (shared by Zed, Antigravity, Pi, Mistral Vibe) ---
 
 [inputs.ponytail]
 url = "github:DietrichGebert/ponytail"
@@ -120,6 +120,13 @@ type = "fetch"
 # Rex terminal multiplexer server/CLI (prebuilt release binaries).
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+
+# Rex-Rune, a native Linux GUI client for Rex. Kept on its own nixpkgs pin so
+# store paths match the project's rex-rune.cachix.org binary cache instead of
+# rebuilding from source.
+[inputs.rex-rune]
+url = "github:shuv1337/rex-rune"
+exclude_follow = ["nixpkgs"]
 
 # Neovim nightly (currently 0.13-dev). Kept on its own nixpkgs pin: the
 # overlay's tree-sitter vendor hashes are built against it.

@@ -18,9 +18,9 @@
           set -g fish_greeting
         ''
         + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
-          # Shells spawned by herdr-core (remotely or before Hyprland starts)
-          # miss WAYLAND_DISPLAY/DISPLAY, which breaks clipboard tools like
-          # wl-paste in agy. Pull them lazily from systemd's user environment.
+          # Shells spawned by the Rex server (remotely or before Hyprland
+          # starts) miss WAYLAND_DISPLAY/DISPLAY, which breaks clipboard tools
+          # like wl-paste in agy. Pull them lazily from systemd's user environment.
           function __sync_graphical_env --on-event fish_preexec
             test -n "$WAYLAND_DISPLAY" -o -n "$SSH_CONNECTION"; and return
             for kv in (systemctl --user show-environment 2>/dev/null)
