@@ -121,9 +121,7 @@ type = "fetch"
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
 
-# Rex-Rune, a native Linux GUI client for Rex. Kept on its own nixpkgs pin so
-# store paths match the project's rex-rune.cachix.org binary cache instead of
-# rebuilding from source.
+# Unofficial terminal for Rex written in Rune
 [inputs.rex-rune]
 url = "github:shuv1337/rex-rune"
 exclude_follow = ["nixpkgs"]

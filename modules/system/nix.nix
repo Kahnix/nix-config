@@ -36,10 +36,12 @@ let
         extra-substituters = [
           "https://nix-community.cachix.org"
           "https://nyx-cache.chaotic.cx/"
+          "https://rex-rune.cachix.org"
           "https://cache.numtide.com"
           "https://rex-rune.cachix.org"
         ];
         extra-trusted-public-keys = [
+          "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
