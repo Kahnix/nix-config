@@ -14,6 +14,14 @@ in
         sshGuard = false;
       };
 
+      # neorex: Rex-native Neovim frontend. Run `neorex` inside a Rex pane
+      # instead of `nvim`; :split/:vsplit then open real Rex panes. Uses the
+      # nvim on PATH (neovim-nightly from modules/home/dev.nix). Turn off
+      # Rex's auto-balance splits setting so Neovim drives the layout.
+      home.packages = [
+        inputs.neorex.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
+
       # Personal Rex server as a systemd user service on Linux (no GUI yet;
       # on macOS the Rex.app GUI runs its own server).
       services.rex = {

@@ -11,6 +11,7 @@
     "import-tree": "github:vic/import-tree",
     "janestreet-skills": "github:janestreet/agent_skills",
     "llm-agents": "github:numtide/llm-agents.nix",
+    "neorex": "github:alexrlocke/neorex",
     "neovim-nightly": "github:nix-community/neovim-nightly-overlay",
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
@@ -129,6 +130,15 @@
     "rev": "e5e483bbf77175d7f71e3e656021c6644bd2f774",
     "narHash": "sha256-rIsZCNtX69UwUtzWCSPoAKdZxHiAnJx0MHiueylEz7o=",
     "lastModified": 1798005845,
+    "public": true
+  },
+  "neorex": {
+    "type": "github",
+    "owner": "alexrlocke",
+    "repo": "neorex",
+    "rev": "86ce6a2a97b23f30fb8d6530d05ed9900738514f",
+    "narHash": "sha256-8OmpB1ATN/dXfFXkQFbjQx2re7xUdV0+DPAJL9EgSes=",
+    "lastModified": 1798402815,
     "public": true
   },
   "neovim-nightly": {

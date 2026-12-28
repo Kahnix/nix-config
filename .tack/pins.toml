@@ -132,6 +132,14 @@ exclude_follow = ["nixpkgs"]
 url = "github:nix-community/neovim-nightly-overlay"
 exclude_follow = ["nixpkgs"]
 
+# neorex: Rex-native Neovim frontend; :split/:vsplit open real Rex panes.
+# Kept on its own nixpkgs pin: the package builds with the flake's own
+# nixpkgs (Zig 0.17 hook), so store paths stay stable across our nixpkgs
+# bumps instead of rebuilding neorex every time.
+[inputs.neorex]
+url = "github:alexrlocke/neorex"
+exclude_follow = ["nixpkgs"]
+
 [inputs.vibe-desktop-darwin]
 url = "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-{version}-arm64-mac.zip"
 type = "fixed"
